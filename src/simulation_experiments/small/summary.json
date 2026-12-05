@@ -10,7 +10,7 @@
     "instances_launched": 219,
     "migrations_per_job": 4.555
   },
-  "Eva-JCT \u03b2=1": {
+  "Eva-JCT \u03b1=0.5": {
     "cost": 14562.479125955662,
     "tasks_per_instance": 1.7615839947213079,
     "norm_tput": 0.9461507482774257,

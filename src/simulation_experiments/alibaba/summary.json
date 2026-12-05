@@ -10,7 +10,7 @@
     "instances_launched": 5001,
     "migrations_per_job": 3.8764743385400062
   },
-  "Eva-JCT \u03b2=0.5": {
+  "Eva-JCT \u03b1=0.33": {
     "cost": 280270.4104091082,
     "tasks_per_instance": 1.9926342734397342,
     "norm_tput": 0.932720188935984,
@@ -21,7 +21,7 @@
     "instances_launched": 3994,
     "migrations_per_job": 1.299808734459675
   },
-  "Eva-JCT \u03b2=1": {
+  "Eva-JCT \u03b1=0.5": {
     "cost": 273760.70931079116,
     "tasks_per_instance": 1.8547093537724721,
     "norm_tput": 0.9457556655045241,
@@ -32,7 +32,7 @@
     "instances_launched": 4193,
     "migrations_per_job": 0.9599936244819892
   },
-  "Eva-JCT \u03b2=2": {
+  "Eva-JCT \u03b1=0.67": {
     "cost": 275939.873586276,
     "tasks_per_instance": 1.506900654886899,
     "norm_tput": 0.9668507272333087,
@@ -43,7 +43,7 @@
     "instances_launched": 4673,
     "migrations_per_job": 0.9939432578897035
   },
-  "Eva-JCT \u03b2=4": {
+  "Eva-JCT \u03b1=0.8": {
     "cost": 299285.83687616006,
     "tasks_per_instance": 1.235930495075838,
     "norm_tput": 0.9850775819874494,

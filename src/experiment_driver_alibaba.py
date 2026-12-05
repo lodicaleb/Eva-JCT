@@ -3,18 +3,19 @@ Run the Alibaba production-trace simulation (6,274 jobs) of the Eva paper and ou
 extension Eva-JCT, then print a summary table.
 
 Three schedulers are available: No-Packing (NaiveScheduler), Eva (EVAGangScheduler)
-and Eva-JCT (EVAJCTScheduler, one run per value of --jct-weights = beta).
+and Eva-JCT (EVAJCTScheduler, one run per value of --alphas, the weight of JCT in
+the objective, 0 <= alpha < 1; fractions such as 1/3 are accepted).
 Runs that already have a finished result are skipped.
 
 Examples (run from src/):
     # quick check on the 200-job trace (about 3-5 minutes)
     python experiment_driver_alibaba.py --durations small --schedulers NaiveScheduler EVAGangScheduler EVAJCTScheduler
 
-    # main experiment: Alibaba durations, No-Packing, Eva and Eva-JCT with beta = 1
-    python experiment_driver_alibaba.py --schedulers NaiveScheduler EVAGangScheduler EVAJCTScheduler --jct-weights 1
+    # main experiment: Alibaba durations, No-Packing, Eva and Eva-JCT with alpha = 0.5
+    python experiment_driver_alibaba.py --schedulers NaiveScheduler EVAGangScheduler EVAJCTScheduler --alphas 0.5
 
-    # sensitivity to beta (No-Packing / Eva results are reused)
-    python experiment_driver_alibaba.py --schedulers EVAJCTScheduler --jct-weights 0.5 1 2 4
+    # sensitivity to alpha (No-Packing / Eva results are reused)
+    python experiment_driver_alibaba.py --schedulers EVAJCTScheduler --alphas 1/3 0.5 2/3 0.8
 
     # Gavel job durations (the trace shipped as pai_full.json)
     python experiment_driver_alibaba.py --durations gavel --schedulers NaiveScheduler EVAGangScheduler EVAJCTScheduler
@@ -112,8 +113,9 @@ def main():
                         help="results directory (default: simulation_experiments/<durations>)")
     parser.add_argument("--scheduler-args", default="{}",
                         help='JSON dict of extra constructor args per scheduler, e.g. \'{"EVAGangScheduler": {"x": 1}}\'')
-    parser.add_argument("--jct-weights", nargs="+", type=float, default=[1.0],
-                        help="beta values to run for EVAJCTScheduler (one run per value), e.g. --jct-weights 0.5 1 2")
+    parser.add_argument("--alphas", nargs="+", type=summarize_alibaba.parse_alpha, default=[0.5],
+                        help="alpha values (weight of JCT, 0 <= alpha < 1) to run for EVAJCTScheduler, "
+                             "one run per value, e.g. --alphas 1/3 0.5 2/3 0.8")
     parser.add_argument("--summary-only", action="store_true", help="skip simulation, only print the summary")
     args = parser.parse_args()
 
@@ -128,13 +130,21 @@ def main():
         runs = []
         for sched in args.schedulers:
             if sched == "EVAJCTScheduler":
-                runs += [(sched, f"beta{w:g}", {"jct_weight": w}) for w in args.jct_weights]
+                runs += [(sched, summarize_alibaba.alpha_tag(a), {"alpha": a}) for a in args.alphas]
             else:
                 runs.append((sched, "", {}))
         pending = []
         for sched, tag, extra in runs:
             name = f"{sched}-{tag}" if tag else sched
-            log = os.path.join(out_dir, f"{name}_{trace_name}", "log.txt")
+            wd_new = os.path.join(out_dir, f"{name}_{trace_name}")
+            if "alpha" in extra and not os.path.exists(wd_new):
+                # results from older versions were stored as betaW with W = alpha / (1 - alpha)
+                w = round(extra["alpha"] / (1 - extra["alpha"]), 6)
+                wd_old = os.path.join(out_dir, f"{sched}-beta{w:g}_{trace_name}")
+                if os.path.isdir(wd_old):
+                    os.rename(wd_old, wd_new)
+                    print(f"Renamed {wd_old} -> {wd_new}")
+            log = os.path.join(wd_new, "log.txt")
             if not args.rerun and os.path.exists(log) and summarize_alibaba.read_total_cost(log) is not None:
                 print(f"Skipping {name}: finished result already in {os.path.dirname(log)} (use --rerun to redo)")
             else:
@@ -176,8 +186,7 @@ def main():
     runs = summarize_alibaba.find_runs(out_dir)
     results = {s: summarize_alibaba.summarize(os.path.join(d, "report.json"), os.path.join(d, "log.txt"))
                for s, d in runs.items()}
-    paper = {"alibaba": summarize_alibaba.PAPER["alibaba"], "gavel": summarize_alibaba.PAPER["gavel"]}.get(args.durations)
-    summarize_alibaba.print_table(results, paper)
+    summarize_alibaba.print_table(results)
     with open(os.path.join(out_dir, "summary.json"), "w") as f:
         json.dump(results, f, indent=2)
 

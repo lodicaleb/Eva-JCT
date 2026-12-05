@@ -8,17 +8,17 @@ Every configuration below is run on every trace:
 
     No-Packing        NaiveScheduler
     Eva               EVAGangScheduler
-    Eva-JCT           EVAJCTScheduler,   beta = --beta
+    Eva-JCT           EVAJCTScheduler,   alpha = --alpha
 
 Costs and JCTs are normalized by No-Packing on the same trace, and every variant is
 compared to Eva on the same trace (paired comparison).
 
 Examples (from src/):
-    python run_seed_study.py                          # 200 jobs, Alibaba durations, seeds 3 4 5, beta 1
+    python run_seed_study.py                          # 200 jobs, Alibaba durations, seeds 3 4 5, alpha 0.5
     python run_seed_study.py --durations gavel        # same with Gavel durations (like pai_200.json)
     python run_seed_study.py --seeds 3 4 5 6 7        # more traces
     python run_seed_study.py --n-jobs 6274 --seeds 3  # seed 3 with all jobs = pai_full_alibaba.json
-    python run_seed_study.py --beta-sweep 0.25 0.5 1 2 4   # which beta gives the best trade-off?
+    python run_seed_study.py --alpha-sweep 0.2 1/3 0.5 2/3 0.8   # which alpha gives the best trade-off?
     python run_seed_study.py --summary-only           # re-print the tables
 """
 import argparse
@@ -41,14 +41,14 @@ from experiment_driver_alibaba import launch, PORT_NAMES, port_is_free  # noqa: 
 from parse_report import summarize_alibaba  # noqa: E402
 
 
-def configs(beta, beta_sweep=None):
-    if beta_sweep:  # No-Packing, Eva and Eva-JCT for every beta
+def configs(alpha, alpha_sweep=None):
+    if alpha_sweep:  # No-Packing, Eva and Eva-JCT for every alpha
         return [("No-Packing", "NaiveScheduler", {}), ("Eva", "EVAGangScheduler", {})] + \
-               [(f"Eva-JCT b={b:g}", "EVAJCTScheduler", {"jct_weight": b}) for b in beta_sweep]
+               [(f"Eva-JCT {summarize_alibaba.alpha_label(a)}", "EVAJCTScheduler", {"alpha": a}) for a in alpha_sweep]
     return [
         ("No-Packing", "NaiveScheduler", {}),
         ("Eva", "EVAGangScheduler", {}),
-        ("Eva-JCT", "EVAJCTScheduler", {"jct_weight": beta}),
+        ("Eva-JCT", "EVAJCTScheduler", {"alpha": alpha}),
     ]
 
 
@@ -127,9 +127,10 @@ def main():
     ap.add_argument("--durations", choices=["alibaba", "gavel"], default="alibaba",
                     help="job-duration model (paper Table 13 = alibaba, Table 14 = gavel)")
     ap.add_argument("--seeds", type=int, nargs="+", default=[3, 4, 5])
-    ap.add_argument("--beta", type=float, default=1.0, help="jct_weight (beta) for Eva-JCT")
-    ap.add_argument("--beta-sweep", type=float, nargs="+", default=None,
-                    help="instead of the 5 configurations, run No-Packing, Eva and Eva-JCT for each of these betas")
+    ap.add_argument("--alpha", type=summarize_alibaba.parse_alpha, default=0.5,
+                    help="weight of JCT for Eva-JCT, 0 <= alpha < 1 (fractions such as 1/3 are accepted)")
+    ap.add_argument("--alpha-sweep", type=summarize_alibaba.parse_alpha, nargs="+", default=None,
+                    help="run No-Packing, Eva and Eva-JCT for each of these alpha values")
     ap.add_argument("--parallel", type=int, default=2)
     ap.add_argument("--out-dir", default=None)
     ap.add_argument("--rerun", action="store_true")
@@ -137,13 +138,14 @@ def main():
     args = ap.parse_args()
 
     out_dir = args.out_dir or os.path.join("simulation_experiments", f"seed_study_{args.durations}_n{args.n_jobs}")
-    cfgs = configs(args.beta, args.beta_sweep)
+    cfgs = configs(args.alpha, args.alpha_sweep)
     traces = {s: os.path.join("pai_trace", "traces", "seeds", f"pai_{args.durations}_n{args.n_jobs}_s{s}.json") for s in args.seeds}
 
     def wd_of(seed, name):
-        if name.startswith("Eva-JCT b="):
-            return os.path.join(out_dir, f"seed{seed}", f"Eva-JCT_beta{name.split('=')[1]}")
-        tag = name if name in ("No-Packing", "Eva") else f"{name}_beta{args.beta:g}"
+        if name.startswith("Eva-JCT α="):
+            a = next(e["alpha"] for n, _, e in cfgs if n == name)
+            return os.path.join(out_dir, f"seed{seed}", f"Eva-JCT_{summarize_alibaba.alpha_tag(a)}")
+        tag = name if name in ("No-Packing", "Eva") else f"{name}_{summarize_alibaba.alpha_tag(args.alpha)}"
         return os.path.join(out_dir, f"seed{seed}", tag)
 
     if not args.summary_only:
@@ -178,8 +180,8 @@ def main():
         sys.exit("No seed has results for every configuration yet.")
 
     base = {s: res["No-Packing"][s] for s in seeds}
-    beta_txt = "beta sweep" if args.beta_sweep else f"beta = {args.beta:g}"
-    print(f"{args.durations.capitalize()} durations, {args.n_jobs} jobs, seeds {seeds}, {beta_txt}  (mean ± std over seeds)\n")
+    alpha_txt = "alpha sweep" if args.alpha_sweep else summarize_alibaba.alpha_label(args.alpha)
+    print(f"{args.durations.capitalize()} durations, {args.n_jobs} jobs, seeds {seeds}, {alpha_txt}  (mean ± std over seeds)\n")
     hdr = f"{'Config':<15}{'Norm. cost':>17}{'Norm. JCT':>17}{'JCT (h)':>16}{'Norm. tput':>15}{'Tasks/inst':>15}{'Idle (h)':>15}"
     print(hdr)
     print("-" * len(hdr))
@@ -216,9 +218,9 @@ def main():
         summary[name]["cost_vs_eva"] = dc
         summary[name]["jct_vs_eva"] = dj
 
-    summary_file = os.path.join(out_dir, "summary_beta_sweep.json" if args.beta_sweep else "summary.json")
+    summary_file = os.path.join(out_dir, "summary_alpha_sweep.json" if args.alpha_sweep else "summary.json")
     with open(summary_file, "w") as f:
-        json.dump({"n_jobs": args.n_jobs, "seeds": seeds, "beta": args.beta, "results": summary}, f, indent=2)
+        json.dump({"n_jobs": args.n_jobs, "seeds": seeds, "alpha": args.alpha, "results": summary}, f, indent=2)
     print(f"\nWrote {summary_file}")
 
 

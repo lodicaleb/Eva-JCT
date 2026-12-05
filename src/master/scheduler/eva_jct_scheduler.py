@@ -3,39 +3,41 @@ EVAJCTScheduler: Eva extended with job completion time (JCT) in its objective.
 
 The Eva paper (Sec. 6.3) notes that packing raises JCT by 5-16% and leaves
 "consider JCT as part of the objective" as future work. This scheduler does that
-with one parameter, `jct_weight` (beta):
+with one parameter, alpha in [0, 1):
 
-    every hour a job is delayed is charged beta x (the job's own hourly price)
+    minimize  (1 - alpha) * provisioning cost  +  alpha * sum_jobs(p_job * delay_hours_job)
 
 where a job's hourly price p is the cost of the cheapest instance type that fits it
 on its own (the price Eva already uses in its reservation prices).
 
-Objective: minimize  provisioning cost + beta * sum_jobs(p_job * delay_hours_job)
-
 Delays come from two sources, and both are priced:
 
 1. Co-location slowdown. A task running at normalized throughput c makes c units of
-   progress per second, so it loses (1 - c) seconds of progress per second. Eva's
-   throughput-normalized reservation price of a task is p * c. Here it becomes
+   progress per second. Eva's throughput-normalized reservation price of a task is
+   p * c. Here it becomes
 
-        RP_jct = p * c  -  beta * p * (1 - c)
+        RP_jct = p * (c - alpha) / (1 - alpha)
 
-   so packing a set of tasks onto an instance is only "worth it" when the provisioning
-   saving also pays for the JCT increase it causes (Algorithm 1's RP test is unchanged,
-   it just uses RP_jct).
+   so packing tasks onto an instance is only "worth it" when the provisioning saving
+   also pays for the JCT increase it causes (Algorithm 1's RP test is unchanged, it
+   just uses RP_jct).
 
-2. Migration / launch delay. Eva already charges a moved job
-   migration_time * p (Job.get_migration_cost). The job also makes no progress during
-   that time, so the JCT term adds beta * migration_time * p.
+2. Migration / launch delay. Eva charges a moved job migration_time * p
+   (Job.get_migration_cost). The job also makes no progress during that time, so the
+   migration cost is multiplied by 1 / (1 - alpha).
 
 In addition, when a task is packed onto an instance that is already in the plan, the
-move must not lower the total JCT-adjusted reservation price of that instance (it must
-be worth more than the slowdown it causes to the tasks already there). With beta = 0
-this check is skipped, so `jct_weight=0` behaves exactly like EVAGangScheduler.
+move must not lower the total JCT-aware reservation price of that instance. With
+alpha = 0 this check is skipped.
 
-beta = 0      -> Eva (cost only)
-beta -> inf   -> no co-location at all (No-Packing)
-in between    -> a cost / JCT trade-off curve
+alpha = 0      -> Eva (cost only), identical to EVAGangScheduler
+alpha -> 1     -> no co-location at all (No-Packing)
+in between     -> a cost / JCT trade-off
+
+Implementation note: the code divides the objective by (1 - alpha) and works with
+w = alpha / (1 - alpha) (attribute `jct_weight`), so that cost keeps weight 1 and
+alpha = 0 gives exactly Eva's numbers. Then p * (c - alpha) / (1 - alpha) = p * c - w * p * (1 - c)
+and 1 / (1 - alpha) = 1 + w.
 
 Changes from EVAGangScheduler are marked with "# [JCT]".
 """
@@ -47,13 +49,19 @@ from .eva_gang_scheduler import EVAGangScheduler
 
 
 class EVAJCTScheduler(EVAGangScheduler):
-    def __init__(self, default_contention_rate=0.95, jct_weight=1.0):
+    def __init__(self, default_contention_rate=0.95, alpha=0.5, jct_weight=None):
         super().__init__(default_contention_rate=default_contention_rate)
-        self.jct_weight = float(jct_weight)  # [JCT] beta
+        if jct_weight is not None:  # older configurations gave w = alpha / (1 - alpha) directly
+            alpha = float(jct_weight) / (1 + float(jct_weight))
+        alpha = float(alpha)
+        if not 0 <= alpha < 1:
+            raise ValueError(f"alpha must be in [0, 1), got {alpha}")
+        self.alpha = alpha                         # [JCT] weight of JCT in the objective
+        self.jct_weight = alpha / (1 - alpha)      # [JCT] w = alpha / (1 - alpha), used below
 
     def get_report(self):
         report = super().get_report()
-        report["jct_weight"] = self.jct_weight
+        report["alpha"] = self.alpha
         return report
 
     # ------------------------------------------------------------------ #
@@ -70,7 +78,7 @@ class EVAJCTScheduler(EVAGangScheduler):
                 # same multi-task (gang) adjustment as Eva
                 contention_rate = max(0, 1 - (1 - contention_rate) * len(jobs[job_id].task_ids))
             price = instance_types[task_to_min_it_map[task_id]].cost
-            # Eva: price * c        JCT-aware: price * c - beta * price * (1 - c)
+            # Eva: price * c        JCT-aware: price * (c - alpha) / (1 - alpha) = price * c - w * price * (1 - c)
             total_opportunity_cost += price * contention_rate - self.jct_weight * price * (1 - contention_rate)
         return total_opportunity_cost
 
@@ -84,7 +92,7 @@ class EVAJCTScheduler(EVAGangScheduler):
                 if instance_id not in current_config or task_id not in current_config[instance_id]:
                     moved_jobs.add(tasks[task_id].job_id)
         # get_migration_cost = migration_time * job's price per second;
-        # the JCT penalty for the same idle time is beta times that.
+        # with the JCT term the same idle time costs 1 / (1 - alpha) = 1 + w times as much.
         task_cost = (1 + self.jct_weight) * sum(jobs[job_id].get_migration_cost(tasks) for job_id in moved_jobs)
         instance_cost = sum(instance_types[instance_id[1]].cost / 3600 * 300
                             for instance_id in planned_config if type(instance_id) is tuple)
@@ -95,7 +103,7 @@ class EVAJCTScheduler(EVAGangScheduler):
     # ------------------------------------------------------------------ #
     def _pack_onto_planned_instances(self, planned_config, candidate_task_ids, instances, instance_types,
                                      task_to_min_it_map, tasks, jobs, contention_map):
-        """Greedy loop shared by Eva's global and local updates (identical to Eva when beta = 0)."""
+        """Greedy loop shared by Eva's global and local updates (identical to Eva when alpha = 0)."""
         while True:
             best_instance_id = None
             best_score = (-1, False, -1)

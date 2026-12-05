@@ -31,30 +31,8 @@ import numpy as np
 
 SCHEDULER_LABELS = {
     "NaiveScheduler": "No-Packing",
-    "StratusScheduler": "Stratus",
-    "SynergyScheduler": "Synergy",
-    "OwlScheduler": "Owl",
     "EVAGangScheduler": "Eva",
     "EVAJCTScheduler": "Eva-JCT",
-    "EVAJCTLSScheduler": "Eva-JCT-LS",
-}
-
-# Paper values (cost $, tasks/instance, norm. tput, JCT h, idle h)
-PAPER = {
-    "alibaba": {  # Table 13
-        "No-Packing": (480130, 0.99, 1.00, 9.18, 0.10),
-        "Stratus": (344171, 1.60, 0.94, 9.71, 0.05),
-        "Synergy": (368033, 1.72, 0.93, 9.68, 0.05),
-        "Owl": (376678, 1.81, 0.96, 9.84, 0.16),
-        "Eva": (289908, 2.05, 0.91, 10.55, 0.11),
-    },
-    "gavel": {  # Table 14
-        "No-Packing": (831227, 1.00, 1.00, 16.81, 0.10),
-        "Stratus": (560067, 2.28, 0.90, 18.89, 0.05),
-        "Synergy": (556901, 2.26, 0.89, 19.03, 0.06),
-        "Owl": (629673, 1.84, 0.94, 18.05, 0.19),
-        "Eva": (483472, 2.59, 0.89, 19.42, 0.17),
-    },
 }
 
 COST_RE = re.compile(r"Total cost: ([\d.]+)")
@@ -148,20 +126,50 @@ def summarize(report_path, log_path):
     }
 
 
+def parse_alpha(text):
+    """Read an alpha value; fractions are allowed, e.g. "0.5", "1/3", "2/3"."""
+    from fractions import Fraction
+    a = float(Fraction(text))
+    if not 0 <= a < 1:
+        raise ValueError(f"alpha must be in [0, 1), got {text}")
+    return a
+
+
+def alpha_tag(a):
+    """Folder tag for an alpha value, e.g. alpha0.5, alpha0.3333."""
+    return f"alpha{a:.4g}"
+
+
+def alpha_label(a):
+    """Label for tables, e.g. alpha=0.33."""
+    return "α=" + f"{a:.2f}".rstrip("0").rstrip(".")
+
+
+def tag_to_alpha(tag):
+    """alpha from a folder tag; older folders were named with w = alpha / (1 - alpha) (betaW)."""
+    if tag.startswith("alpha"):
+        return float(tag[len("alpha"):])
+    if tag.startswith("beta"):
+        w = float(tag[len("beta"):])
+        return w / (1 + w)
+    return None
+
+
 def find_runs(results_dir):
     runs = {}
     for name in sorted(os.listdir(results_dir)):
         d = os.path.join(results_dir, name)
-        sched, _, tag = name.split("_")[0].partition("-")  # e.g. EVAJCTScheduler-beta0.5_pai_200
+        sched, _, tag = name.split("_")[0].partition("-")  # e.g. EVAJCTScheduler-alpha0.5_pai_200
         rp = os.path.join(d, "report.json")
         if sched in SCHEDULER_LABELS and (os.path.isfile(rp) or os.path.isfile(rp + ".gz")):
-            label = SCHEDULER_LABELS[sched] + (f" {tag.replace('beta', 'β=')}" if tag else "")
+            a = tag_to_alpha(tag) if tag else None
+            label = SCHEDULER_LABELS[sched] + (f" {alpha_label(a)}" if a is not None else "")
             runs[label] = d
     return runs
 
 
-def print_table(results, paper=None):
-    order = [s for s in ["No-Packing", "Stratus", "Synergy", "Owl", "Eva", "Eva-LS"] if s in results]
+def print_table(results):
+    order = [s for s in ["No-Packing", "Eva"] if s in results]
     order += sorted((s for s in results if s not in order),
                     key=lambda s: (s.split(" ")[0], float(s.split("=")[1]) if "=" in s else 0.0))
     base = results.get("No-Packing", {}).get("cost")
@@ -174,17 +182,11 @@ def print_table(results, paper=None):
         cost = f"{r['cost']:,.0f}" if r["cost"] else "n/a"
         print(f"{s:<14}{cost:>16}{norm:>8}{r['tasks_per_instance']:>12.2f}{r['norm_tput']:>11.2f}"
               f"{r['jct_h']:>9.2f}{r['idle_h']:>10.2f}{r['finished_jobs']:>7}/{r['total_jobs']}")
-        if paper and s in paper:
-            p = paper[s]
-            pnorm = f"{100 * p[0] / paper['No-Packing'][0]:.0f}%"
-            print(f"{'  paper':<14}{p[0]:>16,}{pnorm:>8}{p[1]:>12.2f}{p[2]:>11.2f}{p[3]:>9.2f}{p[4]:>10.2f}")
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("results_dir", help="directory containing <Scheduler>_<trace>/ run folders")
-    parser.add_argument("--paper", choices=["alibaba", "gavel", "none"], default="alibaba",
-                        help="which paper table to print next to the results")
     parser.add_argument("--json-out", default=None, help="also write the summary to this JSON file")
     args = parser.parse_args()
 
@@ -192,7 +194,7 @@ def main():
     if not runs:
         sys.exit(f"No finished runs found in {args.results_dir}")
     results = {s: summarize(os.path.join(d, "report.json"), os.path.join(d, "log.txt")) for s, d in runs.items()}
-    print_table(results, None if args.paper == "none" else PAPER[args.paper])
+    print_table(results)
     if args.json_out:
         with open(args.json_out, "w") as f:
             json.dump(results, f, indent=2)
