@@ -307,8 +307,8 @@ Eva-JCT/
 | `pai_trace/trace_generator.py` | Turns pods into jobs: filters pods, draws Poisson arrivals (20 min mean), assigns one of 9 workloads, sets durations. |
 | `pai_trace/generate_alibaba_traces.py` | Calls the generator with the paper's settings (seed 3) and writes `pai_full_alibaba.json` and `pai_200_alibaba.json`. Run `python pai_trace/generate_alibaba_traces.py` from `src/` to rebuild them; it also checks that it regenerates `pai_full.json` exactly. |
 | `pai_trace/traces/pai_full_alibaba.json` | 6,274 jobs, Alibaba durations (main experiments). |
-| `pai_trace/traces/pai_full.json` | 6,274 jobs, Gavel durations (shipped with Eva). |
-| `pai_trace/traces/pai_200.json` | First 200 jobs of `pai_full.json` (Gavel durations, shipped with Eva). |
+| `pai_trace/traces/pai_full.json` | 6,274 jobs, Gavel durations. |
+| `pai_trace/traces/pai_200.json` | First 200 jobs of `pai_full.json` (Gavel durations). |
 | `pai_trace/traces/pai_200_alibaba.json` | 200 jobs sampled at random (seed 3), Alibaba durations. The first 200 jobs of the Alibaba trace are not used because a few of them run for months, which makes a short simulation take hours. |
 | `workloads/workload_catalog.json` | Resource demand, throughput, and delays of the 9 workloads, used by the trace generator. |
 
