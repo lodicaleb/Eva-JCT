@@ -37,10 +37,10 @@ Full Alibaba trace (6,274 jobs, Alibaba job durations), from
 |---|---:|---:|---:|---:|---:|---:|
 | No-Packing | $442,334 | 100.0% | 9.18 h | — | 0.99 | 0.00 |
 | Eva | $279,410 | 63.2% | 10.93 h | +19.1% | 2.44 | 3.88 |
-| Eva-JCT, β = 0.5 (α = 0.33) | $280,270 | 63.4% | 10.07 h | +9.7% | 1.99 | 1.30 |
-| **Eva-JCT, β = 1 (α = 0.5)** | **$273,761** | **61.9%** | **9.82 h** | **+7.0%** | 1.86 | 0.96 |
-| Eva-JCT, β = 2 (α = 0.67) | $275,940 | 62.4% | 9.60 h | +4.6% | 1.51 | 0.99 |
-| Eva-JCT, β = 4 (α = 0.8) | $299,286 | 67.7% | 9.42 h | +2.6% | 1.24 | 0.38 |
+| Eva-JCT, α = 0.33 | $280,270 | 63.4% | 10.07 h | +9.7% | 1.99 | 1.30 |
+| **Eva-JCT, α = 0.5** | **$273,761** | **61.9%** | **9.82 h** | **+7.0%** | 1.86 | 0.96 |
+| Eva-JCT, α = 0.67 | $275,940 | 62.4% | 9.60 h | +4.6% | 1.51 | 0.99 |
+| Eva-JCT, α = 0.8 | $299,286 | 67.7% | 9.42 h | +2.6% | 1.24 | 0.38 |
 
 With α = 0.5, Eva-JCT is **2.0% cheaper** than Eva and its mean JCT is **10.2%
 lower**. Most of the gain comes from fewer reconfigurations: migrations per job
@@ -57,7 +57,7 @@ Eva minimizes the total provisioning cost, Σ cᵢ·tᵢ, over instances i. Eva-
 minimizes a weighted sum of cost and job delay:
 
 ```
-min (1 − α) · Σ cᵢ·tᵢ  +  α · Σ pⱼ·Δⱼ          α ∈ [0, 1),   β = α / (1 − α)
+min (1 − α) · Σ cᵢ·tᵢ  +  α · Σ pⱼ·Δⱼ          α ∈ [0, 1),  
 ```
 
 where Δⱼ is the delay added to job j by co-location slowdowns and migrations,
@@ -65,15 +65,17 @@ and pⱼ is the job's reservation price. In the code this means three changes,
 all in `src/master/scheduler/eva_jct_scheduler.py`:
 
 1. **JCT-aware reservation price.** A task's value on an instance is
-   RP·[(1 + β)·tput − β], so slowdowns from co-location cost more as β grows.
+RP·(tput − α) / (1 − α), so slowdowns from co-location cost more as α grows.
 2. **Heavier migration cost.** The migration cost used by Eva's
-   Full-vs-Partial Reconfiguration decision is multiplied by (1 + β), so Eva-JCT
-   reconfigures less often.
+Full-vs-Partial Reconfiguration decision is multiplied by 1 / (1 − α), so Eva-JCT
+reconfigures less often.
 3. **Packing check.** A task is only packed onto an instance if this does not
    lower the total JCT-aware value of the tasks already there.
 
-With β = 0 (α = 0), Eva-JCT behaves exactly like Eva; we checked that both give
-the same cost to the cent. The weight is passed as `jct_weight` = β.
+With α = 0, Eva-JCT behaves exactly like Eva: both give the same cost to the cent. 
+As α approaches 1, any slowdown or migration becomes too expensive, 
+so Eva-JCT stops packing tasks together and behaves like No-Packing. 
+In our runs, α = 0.9 and α = 0.95 already gave the same results as No-Packing.
 
 ---
 
@@ -98,7 +100,7 @@ relative to it.
 cd src
 ```
 
-### 1. Quick test (200 jobs, about 3–5 minutes)
+### 1. 200 jobs, about 3–5 minutes
 
 ```bash
 python experiment_driver_alibaba.py --durations small --schedulers NaiveScheduler EVAGangScheduler EVAJCTScheduler --out-dir simulation_experiments/test
