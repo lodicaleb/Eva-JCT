@@ -215,21 +215,19 @@ experiment_driver_alibaba.py ─► config.json ─► eva_simulate.py ◄──
 
 ## Repository structure and role of each file
 
-Files marked ★ were added by us; files marked ✎ were modified.
-
 ```
 Eva-JCT/
-├── README.md ★               this file
+├── README.md               this file
 ├── LICENSE                   Apache 2.0 license of the original Eva artifact
 ├── requirements.txt          Python dependencies
 ├── .gitignore
-├── paper/ ★                  LaTeX sources and PDFs of our paper and technical report
+├── paper/                  LaTeX sources and PDFs of our paper and technical report
 └── src/                      all code; run every command from here
     ├── eva_simulate.py
     ├── submission_manager.py
-    ├── experiment_driver_alibaba.py ★
+    ├── experiment_driver_alibaba.py
     ├── experiment_driver_full.py
-    ├── run_seed_study.py ★
+    ├── run_seed_study.py
     ├── simulator/
     ├── master/
     │   └── scheduler/
@@ -242,7 +240,7 @@ Eva-JCT/
     │   └── traces/
     ├── workloads/
     ├── parse_report/
-    └── simulation_experiments/ ★
+    └── simulation_experiments/
 ```
 
 ### Entry points and experiment scripts (`src/`)
@@ -251,9 +249,9 @@ Eva-JCT/
 |---|---|
 | `eva_simulate.py` | Runs **one** simulation. Reads a JSON configuration, starts the simulator, the master, and the submission manager, and runs until all jobs are finished. |
 | `submission_manager.py` | Receives submitted jobs (here from the simulator) and forwards them to the master. |
-| `experiment_driver_alibaba.py` ★ | **Main script.** Picks a trace, creates one configuration per scheduler and β, runs the simulations in parallel, retries runs that fail at startup, skips finished runs, and prints the results table. |
+| `experiment_driver_alibaba.py` | **Main script.** Picks a trace, creates one configuration per scheduler and β, runs the simulations in parallel, retries runs that fail at startup, skips finished runs, and prints the results table. |
 | `experiment_driver_full.py` | The authors' original driver. We reuse its `generate_config()` so our runs use exactly the authors' settings (300 s scheduling interval, 0.95 default slowdown, instance catalog, ports). |
-| `run_seed_study.py` ★ | Generates extra 200-job traces with different random seeds, runs No-Packing, Eva, and Eva-JCT on each, and compares them with Eva on the same trace. `--beta-sweep` runs the sensitivity study. |
+| `run_seed_study.py` | Generates extra 200-job traces with different random seeds, runs No-Packing, Eva, and Eva-JCT on each, and compares them with Eva on the same trace. `--beta-sweep` runs the sensitivity study. |
 | `__init__.py` | Makes `src/` a Python package. |
 
 ### Simulated cloud (`src/simulator/`)
@@ -282,7 +280,7 @@ Eva-JCT/
 | `scheduler.py` | `Scheduler` | Base class: common interface and feasibility checks. |
 | `naive_scheduler.py` | `NaiveScheduler` | **No-Packing** baseline: each task on its own cheapest instance. |
 | `eva_gang_scheduler.py` | `EVAGangScheduler` | **Eva**: reservation prices, Full and Partial Reconfiguration, migration-aware choice. |
-| `eva_jct_scheduler.py` ★ | `EVAJCTScheduler` | **Eva-JCT**: subclass of Eva with the three changes described above. |
+| `eva_jct_scheduler.py` | `EVAJCTScheduler` | **Eva-JCT**: subclass of Eva with the three changes described above. |
 | `__init__.py` ✎ | | Imports the three schedulers so they can be selected by name in the configuration. |
 
 ### Instance catalog and communication
@@ -303,8 +301,8 @@ Eva-JCT/
 | `simulation/contention_map/contention_map.pkl` | Throughputs measured on real instances for combinations of co-located workloads. Missing combinations use 0.95 per co-located task. |
 | `pai_trace/openb_pod_list_default.csv` | Raw Alibaba `cluster-trace-gpu-v2023` pod list. |
 | `pai_trace/trace_generator.py` | Turns pods into jobs: filters pods, draws Poisson arrivals (20 min mean), assigns one of 9 workloads, sets durations. |
-| `pai_trace/generate_alibaba_traces.py` ★ | Calls the generator with the paper's settings (seed 3) and writes both full traces. |
-| `pai_trace/traces/pai_full_alibaba.json` ★ | 6,274 jobs, Alibaba durations (main experiments). |
+| `pai_trace/generate_alibaba_traces.py` | Calls the generator with the paper's settings (seed 3) and writes both full traces. |
+| `pai_trace/traces/pai_full_alibaba.json` | 6,274 jobs, Alibaba durations (main experiments). |
 | `pai_trace/traces/pai_full.json` | 6,274 jobs, Gavel durations (shipped with Eva). |
 | `pai_trace/traces/pai_200.json` | First 200 jobs of `pai_full.json` (quick test). |
 | `workloads/workload_catalog.json` | Resource demand, throughput, and delays of the 9 workloads, used by the trace generator. |
@@ -355,38 +353,3 @@ Results included in this repository:
 | `simulation_experiments/alibaba_results_cloud/` | Logs of early runs used to check the reproduction |
 
 ---
-
-## Files removed from the original artifact
-
-The original Eva artifact also supports running jobs on real AWS instances.
-Those parts are not needed for the simulation and were removed: the real
-training code in `workloads/*/`, the worker node (`worker/`, `eva_iterator/`),
-S3 storage (`storage_manager/`), the programs and scripts for the real cluster
-(`eva_master.py`, `eva_worker.py`, `eva_submit.py`, `run_*.sh`, `Makefile`,
-AWS configuration files, `eurosys_artifacts_eval/`), the schedulers we did not
-study (Stratus, Synergy, Owl, Eva ablations), and old analysis scripts. They
-are still available in the [original repository](https://github.com/uw-mad-dash/Eva)
-and in the history of this one.
-
----
-
-## Citation and license
-
-If you use this code, please cite the original Eva paper:
-
-```bibtex
-@inproceedings{chang2025eva,
-  title     = {Eva: Cost-Efficient Cloud-Based Cluster Scheduling},
-  author    = {Chang, Tzu-Tao and Venkataraman, Shivaram},
-  booktitle = {Proceedings of the 20th European Conference on Computer Systems (EuroSys)},
-  year      = {2025},
-  doi       = {10.1145/3689031.3717483}
-}
-```
-
-The trace is derived from the Alibaba `cluster-trace-gpu-v2023` dataset
-(Weng et al., USENIX ATC 2023).
-
-This repository is distributed under the Apache License 2.0, like the original
-Eva artifact (see `LICENSE`). Our changes to the original files are listed in
-this README.
