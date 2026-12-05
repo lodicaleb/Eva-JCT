@@ -138,7 +138,7 @@ The times below are for a 4-core laptop. In PowerShell, keep the quotes around
 turn off sleep, which pauses the simulations (on Windows:
 `powercfg /change standby-timeout-ac 0`).
 
-### 1. 200 jobs – Alibaba durations, about 2–3 minutes
+### 1. 200 jobs – Alibaba durations, about 3 minutes
 
 ```bash
 python experiment_driver_alibaba.py --durations small_alibaba --schedulers NaiveScheduler EVAGangScheduler EVAJCTScheduler --alphas 0 "1/3" 0.5 "2/3" 0.8 0.9 0.99
@@ -162,7 +162,7 @@ Eva-JCT α=0.99           2,014    100%        0.96       1.00     1.48      0.1
 Eva and its JCT is 2.5% lower. Higher values of α keep lowering JCT but cost
 more, and from α = 0.9 on Eva-JCT behaves like No-Packing.
 
-### 2. 200 jobs – Gavel durations, about 5–10 minutes
+### 2. 200 jobs – Gavel durations, about 10 minutes
 
 ```bash
 python experiment_driver_alibaba.py --durations small --schedulers NaiveScheduler EVAGangScheduler EVAJCTScheduler --alphas 0 "1/3" 0.5 "2/3" 0.8 0.9 0.99
@@ -186,7 +186,7 @@ With α = 0.5, Eva-JCT is 4.9% cheaper than Eva and its JCT is 4.7% lower.
 α = 0.67 and 0.8 lower JCT further, but cost more than Eva; α = 0.9 and 0.99
 give the same JCT as No-Packing.
 
-### 3. Main experiment – Alibaba durations (6,274 jobs), about 8–12 hours
+### 3. Main experiment – Alibaba durations (6,274 jobs), about 12 hours
 
 ```bash
 python experiment_driver_alibaba.py --durations alibaba --schedulers NaiveScheduler EVAGangScheduler EVAJCTScheduler --alphas "1/3" 0.5 "2/3" 0.8 0.9 0.99
@@ -211,7 +211,7 @@ comes from fewer reconfigurations: migrations per job drop from 3.88 to 0.96.
 One run takes about 1 h for No-Packing and 2–3.5 h for Eva or Eva-JCT.
 α = 0 is not run on the full traces, because it gives exactly Eva's result.
 
-### 4. Main experiment – Gavel durations (6,274 jobs), about 15–23 hours
+### 4. Main experiment – Gavel durations (6,274 jobs), about 23 hours
 
 ```bash
 python experiment_driver_alibaba.py --durations gavel --schedulers NaiveScheduler EVAGangScheduler EVAJCTScheduler --alphas "1/3" 0.5 "2/3" 0.8 0.9 0.99
