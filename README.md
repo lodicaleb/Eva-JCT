@@ -42,16 +42,12 @@ Full Alibaba trace (6,274 jobs, Alibaba job durations), from
 | Eva-JCT, β = 2 (α = 0.67) | $275,940 | 62.4% | 9.60 h | +4.6% | 1.51 | 0.99 |
 | Eva-JCT, β = 4 (α = 0.8) | $299,286 | 67.7% | 9.42 h | +2.6% | 1.24 | 0.38 |
 
-With β = 1, Eva-JCT is **2.0% cheaper** than Eva and its mean JCT is **10.2%
+With α = 0.5, Eva-JCT is **2.0% cheaper** than Eva and its mean JCT is **10.2%
 lower**. Most of the gain comes from fewer reconfigurations: migrations per job
 drop from 3.88 to 0.96. On six additional 200-job traces (three with Alibaba
 durations and three with Gavel durations), Eva-JCT has a lower JCT than Eva on
 6 of 6 traces and a lower cost on 5 of 6
 (`src/simulation_experiments/seed_study_results_cloud/`).
-
-Our No-Packing cost ($442K) is lower than the value reported in the Eva paper
-($480K), most likely because of a different instance-price configuration. All
-comparisons in this repository use the same configuration for every scheduler.
 
 ---
 
