@@ -9,11 +9,6 @@ Carleton University (Cloud and Data Center Networking):
 2. **Eva-JCT**, an extension of Eva that puts job completion time (JCT) in the
    scheduling objective, which the Eva paper leaves as future work.
 
-It is built on the official Eva artifact,
-[uw-mad-dash/Eva](https://github.com/uw-mad-dash/Eva) (Apache 2.0). We kept only
-the files needed to run the simulation and added our own files, which are
-marked with ★ below.
-
 **Authors:** Caleb Ludinga Lodi and Oluwakolade Ejiwunmi, School of Information
 Technology, Carleton University.
 
