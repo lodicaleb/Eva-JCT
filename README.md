@@ -69,21 +69,14 @@ No cloud account is needed. The simulation runs entirely on your computer.
 
 ## 3. How a simulation works
 
-```
-openb_pod_list_default.csv ─► trace_generator.py ─► pai_full_alibaba.json ─┐
-                                                                             │
-experiment_driver_alibaba.py ─► config.json ─► eva_simulate.py ◄────────────┘
-                                                   │   (one process per run)
-                     ┌─────────────────────────────┼──────────────────────────┐
-                     │  Simulator  ◄── gRPC ──►  Master ──► Scheduler          │
-                     │  (simulated cloud)        (cluster manager)             │
-                     │        └──► Submission manager ──┘                      │
-                     └─────────────────────────────────────────────────────────┘
-                                                   │
-                                     log.txt + report.json
-                                                   │
-                                     summarize_alibaba.py ─► summary.json / table
-```
+![Simulation pipeline](docs/simulation_pipeline.png)
+
+*The trace generator turns the raw Alibaba pod list into job traces: 200 or
+6,274 jobs, with Alibaba or Gavel job durations. The experiment driver starts
+one `eva_simulate.py` process per scheduler and value of α; inside it, the
+simulator, the submission manager, and the master (which calls the scheduler)
+communicate over gRPC. Each run produces a log and a report, which
+`summarize_alibaba.py` turns into the results table.*
 
 1. **Arrival.** The simulator advances time in one-second steps. When a job's
    arrival time is reached, it submits the job to the submission manager,
@@ -231,6 +224,7 @@ Eva-JCT/
 ├── LICENSE                   Apache 2.0 license of the original Eva artifact
 ├── requirements.txt          Python dependencies
 ├── .gitignore
+├── docs/                     figure used in this README (simulation_pipeline.png)
 ├── paper/                  LaTeX sources and PDFs of our paper and technical report
 └── src/                      all code; run every command from here
     ├── eva_simulate.py
