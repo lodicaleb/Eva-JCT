@@ -1,0 +1,30 @@
+simulator.simulator:358:CRITICAL [0] Time since last log: 2.384185791015625e-06, current total cost: 0
+simulator.simulator:358:CRITICAL [10000] Time since last log: 0.34032106399536133, current total cost: 15.867620999999819
+simulator.simulator:358:CRITICAL [20000] Time since last log: 0.46125221252441406, current total cost: 93.93962600000398
+simulator.simulator:358:CRITICAL [30000] Time since last log: 0.29396748542785645, current total cost: 177.3636020000247
+simulator.simulator:358:CRITICAL [40000] Time since last log: 0.2125084400177002, current total cost: 263.7947080000415
+simulator.simulator:358:CRITICAL [50000] Time since last log: 0.40152978897094727, current total cost: 333.5785080000857
+simulator.simulator:358:CRITICAL [60000] Time since last log: 0.2861359119415283, current total cost: 446.2950663333997
+simulator.simulator:358:CRITICAL [70000] Time since last log: 0.2821931838989258, current total cost: 524.0259730000022
+simulator.simulator:358:CRITICAL [80000] Time since last log: 0.31403207778930664, current total cost: 610.7850900000944
+simulator.simulator:358:CRITICAL [90000] Time since last log: 0.18633341789245605, current total cost: 705.9272900000901
+simulator.simulator:358:CRITICAL [100000] Time since last log: 0.15994644165039062, current total cost: 770.8573450000423
+simulator.simulator:358:CRITICAL [110000] Time since last log: 0.3098478317260742, current total cost: 825.5261150001004
+simulator.simulator:358:CRITICAL [120000] Time since last log: 0.28952980041503906, current total cost: 904.237305000078
+simulator.simulator:358:CRITICAL [130000] Time since last log: 0.4393486976623535, current total cost: 995.0477360001884
+simulator.simulator:358:CRITICAL [140000] Time since last log: 0.3621706962585449, current total cost: 1139.6288360004928
+simulator.simulator:358:CRITICAL [150000] Time since last log: 0.35445737838745117, current total cost: 1221.0928870008725
+simulator.simulator:358:CRITICAL [160000] Time since last log: 0.33332109451293945, current total cost: 1295.9821250009732
+simulator.simulator:358:CRITICAL [170000] Time since last log: 0.28974390029907227, current total cost: 1383.286181001001
+simulator.simulator:358:CRITICAL [180000] Time since last log: 0.2741973400115967, current total cost: 1470.7574390009875
+simulator.simulator:358:CRITICAL [190000] Time since last log: 0.270336389541626, current total cost: 1568.6621390011426
+simulator.simulator:358:CRITICAL [200000] Time since last log: 0.37937355041503906, current total cost: 1709.0234890006468
+simulator.simulator:358:CRITICAL [210000] Time since last log: 0.23553204536437988, current total cost: 1766.2278090007005
+simulator.simulator:358:CRITICAL [220000] Time since last log: 0.34061193466186523, current total cost: 1834.7607590006987
+simulator.simulator:358:CRITICAL [230000] Time since last log: 0.2691965103149414, current total cost: 1903.4084590006926
+simulator.simulator:358:CRITICAL [240000] Time since last log: 0.1270737648010254, current total cost: 1975.4952590006978
+simulator.simulator:358:CRITICAL [250000] Time since last log: 0.11304664611816406, current total cost: 1998.0245090007168
+simulator.simulator:358:CRITICAL [260000] Time since last log: 0.07585668563842773, current total cost: 2006.52450899972
+simulator.simulator:358:CRITICAL [270000] Time since last log: 0.07835268974304199, current total cost: 2015.0245089987231
+simulator.simulator:431:CRITICAL [279601] Total cost: 2023.1853589977661, total machine: 200
+simulator.simulator:432:CRITICAL [279601] Simulation time: 7.574556827545166

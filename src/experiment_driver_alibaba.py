@@ -7,9 +7,15 @@ and Eva-JCT (EVAJCTScheduler, one run per value of --alphas, the weight of JCT i
 the objective, 0 <= alpha < 1; fractions such as 1/3 are accepted).
 Runs that already have a finished result are skipped.
 
+Traces (--durations):
+    small_alibaba   first 200 jobs, Alibaba durations  (pai_200_alibaba.json)
+    small           first 200 jobs, Gavel durations    (pai_200.json)
+    alibaba         6,274 jobs, Alibaba durations      (pai_full_alibaba.json, default)
+    gavel           6,274 jobs, Gavel durations        (pai_full.json)
+
 Examples (run from src/):
-    # quick check on the 200-job trace (about 3-5 minutes)
-    python experiment_driver_alibaba.py --durations small --schedulers NaiveScheduler EVAGangScheduler EVAJCTScheduler
+    # 200 jobs, Alibaba durations (a few minutes)
+    python experiment_driver_alibaba.py --durations small_alibaba --schedulers NaiveScheduler EVAGangScheduler EVAJCTScheduler --alphas 0 1/3 0.5 2/3 0.8 0.9 0.99
 
     # main experiment: Alibaba durations, No-Packing, Eva and Eva-JCT with alpha = 0.5
     python experiment_driver_alibaba.py --schedulers NaiveScheduler EVAGangScheduler EVAJCTScheduler --alphas 0.5
@@ -41,7 +47,8 @@ from parse_report import summarize_alibaba  # noqa: E402
 TRACES = {
     "alibaba": "pai_trace/traces/pai_full_alibaba.json",  # paper Table 13
     "gavel": "pai_trace/traces/pai_full.json",            # paper Table 14
-    "small": "pai_trace/traces/pai_200.json",             # 200-job sanity check
+    "small": "pai_trace/traces/pai_200.json",             # first 200 jobs, Gavel durations
+    "small_alibaba": "pai_trace/traces/pai_200_alibaba.json",  # first 200 jobs, Alibaba durations
 }
 ALL_SCHEDULERS = [
     "NaiveScheduler",    # No-Packing baseline (master/scheduler/naive_scheduler.py)
@@ -76,7 +83,7 @@ def port_is_free(port):
 def ensure_trace(durations):
     path = TRACES[durations]
     if not os.path.exists(path):
-        if durations != "alibaba":
+        if durations not in ("alibaba", "small_alibaba"):
             sys.exit(f"Trace {path} not found")
         print(f"{path} not found, generating it ...")
         subprocess.run([sys.executable, "pai_trace/generate_alibaba_traces.py", "--skip-check"], check=True)

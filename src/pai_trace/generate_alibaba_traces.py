@@ -8,6 +8,12 @@ they differ only in job duration (paper Table 9):
   * traces/pai_full.json          -> Gavel-style durations    (paper Table 14)
   * traces/pai_full_alibaba.json  -> original Alibaba durations (paper Table 13)
 
+It also writes traces/pai_200_alibaba.json: 200 jobs sampled at random (seed 3) from
+the pod list, with Alibaba durations. The first 200 jobs of pai_full_alibaba.json are
+not used for this, because they include a few pods that run for months (mean duration
+214 h instead of 9.1 h), which makes a "small" simulation take hours. The sample is the
+same as the seed-3 Alibaba trace of run_seed_study.py.
+
 The repository only ships pai_full.json. This script regenerates it byte-for-byte
 (seed=3, no shuffling, 20-minute mean Poisson inter-arrival) as a sanity check, and
 then produces the Alibaba-duration variant with `use_pai_duration=True`.
@@ -17,6 +23,7 @@ Usage (from src/):
 """
 import argparse
 import contextlib
+import random
 import io
 import json
 import os
@@ -32,11 +39,14 @@ SEED = 3                  # seed that reproduces the shipped pai_full.json exact
 AVAIL_TIME_LAMBDA = 1200  # mean inter-arrival time of 20 minutes (paper Sec. 6.1)
 
 
-def build_trace(use_pai_duration):
+def build_trace(use_pai_duration, n_jobs=None):
     jobs = read_pai_jobs(
         os.path.join(HERE, "openb_pod_list_default.csv"),
         os.path.join(HERE, "..", "simulation", "config", "ec2_config_virt.json"),
     )
+    if n_jobs is not None:  # random sample, as in run_seed_study.py
+        idx = sorted(random.Random(SEED).sample(range(len(jobs)), n_jobs))
+        jobs = [jobs[i] for i in idx]
     with contextlib.redirect_stdout(io.StringIO()):  # generator is very chatty
         trace = TraceGenerator(
             pai_jobs=jobs,
@@ -78,6 +88,14 @@ def main():
     with open(args.out, "w") as f:
         json.dump(alibaba, f, indent=4)
     print(f"Wrote {args.out}")
+
+    # 200 jobs sampled with seed 3, Alibaba durations
+    _, small = build_trace(use_pai_duration=True, n_jobs=200)
+    small_path = os.path.join(os.path.dirname(args.out), "pai_200_alibaba.json")
+    with open(small_path, "w") as f:
+        json.dump(small, f, indent=4)
+    describe("Alibaba, 200 sampled jobs", small)
+    print(f"Wrote {small_path}")
 
 
 if __name__ == "__main__":
