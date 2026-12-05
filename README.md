@@ -67,7 +67,7 @@ No cloud account is needed. The simulation runs entirely on your computer.
 
 ---
 
-## 3. How a simulation works
+## 3. How it works
 
 ![Simulation pipeline](docs/simulation_pipeline.png)
 
