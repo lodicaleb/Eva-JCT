@@ -129,6 +129,10 @@ force a run again, or `--summary-only` to only print the table.
 | `alibaba` | `pai_full_alibaba.json`, Alibaba durations | 6,274 | `src/simulation_experiments/alibaba/` |
 | `gavel` | `pai_full.json`, Gavel durations | 6,274 | `src/simulation_experiments/gavel/` |
 
+The two full traces (6,274 jobs) have the same jobs and differ only in how long
+each job runs: a job lasts **9.1 h** on average with Alibaba durations and
+**16.7 h** with Gavel durations.
+
 The times below are for a 4-core laptop. In PowerShell, keep the quotes around
 `"1/3"` and `"2/3"`. For the long experiments, keep the laptop plugged in and
 turn off sleep, which pauses the simulations (on Windows:
