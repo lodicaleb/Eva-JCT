@@ -9,11 +9,6 @@ Carleton University (Cloud and Data Center Networking):
 2. **Eva-JCT**, an extension of Eva that puts job completion time (JCT) in the
    scheduling objective, which the Eva paper leaves as future work.
 
-It is built on the official Eva artifact,
-[uw-mad-dash/Eva](https://github.com/uw-mad-dash/Eva) (Apache 2.0). We kept only
-the files needed to run the simulation and added our own files, which are
-marked with ★ below.
-
 **Authors:** Caleb Ludinga Lodi and Oluwakolade Ejiwunmi, School of Information
 Technology, Carleton University.
 
@@ -42,9 +37,9 @@ Full Alibaba trace (6,274 jobs, Alibaba job durations), from
 |---|---:|---:|---:|---:|---:|---:|
 | No-Packing | $442,334 | 100.0% | 9.18 h | — | 0.99 | 0.00 |
 | Eva | $279,410 | 63.2% | 10.93 h | +19.1% | 2.44 | 3.88 |
-| Eva-JCT, α = 1/3 | $280,270 | 63.4% | 10.07 h | +9.7% | 1.99 | 1.30 |
+| Eva-JCT, α = 0.33 | $280,270 | 63.4% | 10.07 h | +9.7% | 1.99 | 1.30 |
 | **Eva-JCT, α = 0.5** | **$273,761** | **61.9%** | **9.82 h** | **+7.0%** | 1.86 | 0.96 |
-| Eva-JCT, α = 2/3 | $275,940 | 62.4% | 9.60 h | +4.6% | 1.51 | 0.99 |
+| Eva-JCT, α = 0.67 | $275,940 | 62.4% | 9.60 h | +4.6% | 1.51 | 0.99 |
 | Eva-JCT, α = 0.8 | $299,286 | 67.7% | 9.42 h | +2.6% | 1.24 | 0.38 |
 
 With α = 0.5, Eva-JCT is **2.0% cheaper** than Eva and its mean JCT is **10.2%
@@ -53,10 +48,6 @@ drop from 3.88 to 0.96. On six additional 200-job traces (three with Alibaba
 durations and three with Gavel durations), Eva-JCT has a lower JCT than Eva on
 6 of 6 traces and a lower cost on 5 of 6
 (`src/simulation_experiments/seed_study_results_cloud/`).
-
-Our No-Packing cost ($442K) is lower than the value reported in the Eva paper
-($480K), most likely because of a different instance-price configuration. All
-comparisons in this repository use the same configuration for every scheduler.
 
 ---
 
@@ -74,19 +65,19 @@ and pⱼ is the job's reservation price. In the code this means three changes,
 all in `src/master/scheduler/eva_jct_scheduler.py`:
 
 1. **JCT-aware reservation price.** A task's value on an instance is
-   RP·(tput − α) / (1 − α), so slowdowns from co-location cost more as α grows.
+RP·(tput − α) / (1 − α), so slowdowns from co-location cost more as α grows.
 2. **Heavier migration cost.** The migration cost used by Eva's
-   Full-vs-Partial Reconfiguration decision is multiplied by 1 / (1 − α), so Eva-JCT
-   reconfigures less often.
+Full-vs-Partial Reconfiguration decision is multiplied by 1 / (1 − α), so Eva-JCT
+reconfigures less often.
 3. **Packing check.** A task is only packed onto an instance if this does not
    lower the total JCT-aware value of the tasks already there.
 
-With α = 0, Eva-JCT behaves exactly like Eva: both give the same cost to the
-cent. As α approaches 1, any slowdown or migration becomes too expensive, so
-Eva-JCT stops packing tasks together and behaves like No-Packing; in our runs,
-α = 0.9 and α = 0.95 already gave the same results as No-Packing. The value of
-α is given on the command line with `--alphas` (fractions such as `1/3` are
-accepted).
+With α = 0, Eva-JCT behaves exactly like Eva: both give the same cost to the cent. 
+As α approaches 1, any slowdown or migration becomes too expensive, 
+so Eva-JCT stops packing tasks together and behaves like No-Packing. 
+In our runs, α = 0.9 and α = 0.95 already gave the same results as No-Packing.
+The value of α is given on the command line with `--alphas` (fractions such as
+`1/3` are accepted).
 
 ---
 
@@ -111,7 +102,7 @@ relative to it.
 cd src
 ```
 
-### 1. Quick test (200 jobs, about 3–5 minutes)
+### 1. 200 jobs, about 3–5 minutes
 
 ```bash
 python experiment_driver_alibaba.py --durations small --schedulers NaiveScheduler EVAGangScheduler EVAJCTScheduler --out-dir simulation_experiments/test
@@ -128,7 +119,7 @@ Expected result (small differences of about 1% are normal between machines):
 ### 2. Main experiment (6,274 jobs)
 
 ```bash
-python experiment_driver_alibaba.py --schedulers NaiveScheduler EVAGangScheduler EVAJCTScheduler --alphas 1/3 0.5 2/3 0.8 --parallel 2
+python experiment_driver_alibaba.py --schedulers NaiveScheduler EVAGangScheduler EVAJCTScheduler --alphas "1/3" 0.5 "2/3" 0.8 --parallel 2
 ```
 
 On a laptop, one full run takes about 1 h for No-Packing and 2–3.5 h for Eva or
@@ -148,7 +139,7 @@ python experiment_driver_alibaba.py --summary-only
 ```bash
 python run_seed_study.py --durations alibaba                                    # No-Packing, Eva, Eva-JCT (α = 0.5) on 3 traces
 python run_seed_study.py --durations gavel                                      # same with Gavel durations
-python run_seed_study.py --durations alibaba --alpha-sweep 0.2 1/3 0.5 2/3 0.8  # sensitivity to α
+python run_seed_study.py --durations alibaba --alpha-sweep 0.2 "1/3" 0.5 "2/3" 0.8  # sensitivity to α
 ```
 
 ### 4. Regenerating the traces (optional)
@@ -169,7 +160,7 @@ prints duration statistics for both traces.
 |---|---|
 | `--durations {alibaba,gavel,small}` | Trace: 6,274 jobs with Alibaba durations (default), 6,274 jobs with Gavel durations, or 200 jobs |
 | `--schedulers` | Any of `NaiveScheduler` (No-Packing), `EVAGangScheduler` (Eva), `EVAJCTScheduler` (Eva-JCT) |
-| `--alphas` | Values of α for Eva-JCT, 0 ≤ α < 1, one run per value (default `0.5`); fractions such as `1/3` are accepted |
+| `--alphas` | Values of α for Eva-JCT, 0 ≤ α < 1, one run per value (default `0.5`); fractions such as `"1/3"` are accepted |
 | `--parallel N` | Number of simulations run at the same time (default 2) |
 | `--out-dir` | Results folder (default `simulation_experiments/<durations>`) |
 | `--rerun` | Run again even if a finished result exists |
@@ -219,21 +210,19 @@ experiment_driver_alibaba.py ─► config.json ─► eva_simulate.py ◄──
 
 ## Repository structure and role of each file
 
-Files marked ★ were added by us; files marked ✎ were modified.
-
 ```
 Eva-JCT/
-├── README.md ★               this file
+├── README.md               this file
 ├── LICENSE                   Apache 2.0 license of the original Eva artifact
 ├── requirements.txt          Python dependencies
 ├── .gitignore
-├── paper/ ★                  LaTeX sources and PDFs of our paper and technical report
+├── paper/                  LaTeX sources and PDFs of our paper and technical report
 └── src/                      all code; run every command from here
     ├── eva_simulate.py
     ├── submission_manager.py
-    ├── experiment_driver_alibaba.py ★
+    ├── experiment_driver_alibaba.py
     ├── experiment_driver_full.py
-    ├── run_seed_study.py ★
+    ├── run_seed_study.py
     ├── simulator/
     ├── master/
     │   └── scheduler/
@@ -246,7 +235,7 @@ Eva-JCT/
     │   └── traces/
     ├── workloads/
     ├── parse_report/
-    └── simulation_experiments/ ★
+    └── simulation_experiments/
 ```
 
 ### Entry points and experiment scripts (`src/`)
@@ -255,9 +244,9 @@ Eva-JCT/
 |---|---|
 | `eva_simulate.py` | Runs **one** simulation. Reads a JSON configuration, starts the simulator, the master, and the submission manager, and runs until all jobs are finished. |
 | `submission_manager.py` | Receives submitted jobs (here from the simulator) and forwards them to the master. |
-| `experiment_driver_alibaba.py` ★ | **Main script.** Picks a trace, creates one configuration per scheduler and α, runs the simulations in parallel, retries runs that fail at startup, skips finished runs, and prints the results table. |
+| `experiment_driver_alibaba.py` | **Main script.** Picks a trace, creates one configuration per scheduler and α, runs the simulations in parallel, retries runs that fail at startup, skips finished runs, and prints the results table. |
 | `experiment_driver_full.py` | The authors' original driver. We reuse its `generate_config()` so our runs use exactly the authors' settings (300 s scheduling interval, 0.95 default slowdown, instance catalog, ports). |
-| `run_seed_study.py` ★ | Generates extra 200-job traces with different random seeds, runs No-Packing, Eva, and Eva-JCT on each, and compares them with Eva on the same trace. `--alpha-sweep` runs the sensitivity study. |
+| `run_seed_study.py` | Generates extra 200-job traces with different random seeds, runs No-Packing, Eva, and Eva-JCT on each, and compares them with Eva on the same trace. `--alpha-sweep` runs the sensitivity study. |
 | `__init__.py` | Makes `src/` a Python package. |
 
 ### Simulated cloud (`src/simulator/`)
@@ -286,8 +275,8 @@ Eva-JCT/
 | `scheduler.py` | `Scheduler` | Base class: common interface and feasibility checks. |
 | `naive_scheduler.py` | `NaiveScheduler` | **No-Packing** baseline: each task on its own cheapest instance. |
 | `eva_gang_scheduler.py` | `EVAGangScheduler` | **Eva**: reservation prices, Full and Partial Reconfiguration, migration-aware choice. |
-| `eva_jct_scheduler.py` ★ | `EVAJCTScheduler` | **Eva-JCT**: subclass of Eva with the three changes described above; parameter `alpha`. |
-| `__init__.py` ✎ | | Imports the three schedulers so they can be selected by name in the configuration. |
+| `eva_jct_scheduler.py` | `EVAJCTScheduler` | **Eva-JCT**: subclass of Eva with the three changes described above; parameter `alpha`. |
+| `__init__.py` | | Imports the three schedulers so they can be selected by name in the configuration. |
 
 ### Instance catalog and communication
 
@@ -307,8 +296,8 @@ Eva-JCT/
 | `simulation/contention_map/contention_map.pkl` | Throughputs measured on real instances for combinations of co-located workloads. Missing combinations use 0.95 per co-located task. |
 | `pai_trace/openb_pod_list_default.csv` | Raw Alibaba `cluster-trace-gpu-v2023` pod list. |
 | `pai_trace/trace_generator.py` | Turns pods into jobs: filters pods, draws Poisson arrivals (20 min mean), assigns one of 9 workloads, sets durations. |
-| `pai_trace/generate_alibaba_traces.py` ★ | Calls the generator with the paper's settings (seed 3) and writes both full traces. |
-| `pai_trace/traces/pai_full_alibaba.json` ★ | 6,274 jobs, Alibaba durations (main experiments). |
+| `pai_trace/generate_alibaba_traces.py` | Calls the generator with the paper's settings (seed 3) and writes both full traces. |
+| `pai_trace/traces/pai_full_alibaba.json` | 6,274 jobs, Alibaba durations (main experiments). |
 | `pai_trace/traces/pai_full.json` | 6,274 jobs, Gavel durations (shipped with Eva). |
 | `pai_trace/traces/pai_200.json` | First 200 jobs of `pai_full.json` (quick test). |
 | `workloads/workload_catalog.json` | Resource demand, throughput, and delays of the 9 workloads, used by the trace generator. |
@@ -321,7 +310,7 @@ standalone throughput, and one or more tasks with a demand
 
 | File | Role |
 |---|---|
-| `summarize_alibaba.py` ★ | Computes all metrics from `log.txt` and `report.json` (or `report.json.gz`) and prints the results table. |
+| `summarize_alibaba.py` | Computes all metrics from `log.txt` and `report.json` (or `report.json.gz`) and prints the results table. |
 | `utils.py` | The authors' analysis module; imported by `experiment_driver_full.py`. |
 
 ---
@@ -353,44 +342,9 @@ Results included in this repository:
 
 | Folder | Content |
 |---|---|
-| `simulation_experiments/alibaba/` | Full-trace runs: No-Packing, Eva, Eva-JCT with α = 1/3, 0.5, 2/3, 0.8 |
+| `simulation_experiments/alibaba/` | Full-trace runs: No-Packing, Eva, Eva-JCT with α = 0.33, 0.5, 0.67, 0.8 |
 | `simulation_experiments/small/` | 200-job runs |
 | `simulation_experiments/seed_study_results_cloud/` | Multi-trace study and α sweep (summaries) |
 | `simulation_experiments/alibaba_results_cloud/` | Logs of early runs used to check the reproduction |
 
 ---
-
-## Files removed from the original artifact
-
-The original Eva artifact also supports running jobs on real AWS instances.
-Those parts are not needed for the simulation and were removed: the real
-training code in `workloads/*/`, the worker node (`worker/`, `eva_iterator/`),
-S3 storage (`storage_manager/`), the programs and scripts for the real cluster
-(`eva_master.py`, `eva_worker.py`, `eva_submit.py`, `run_*.sh`, `Makefile`,
-AWS configuration files, `eurosys_artifacts_eval/`), the schedulers we did not
-study (Stratus, Synergy, Owl, Eva ablations), and old analysis scripts. They
-are still available in the [original repository](https://github.com/uw-mad-dash/Eva)
-and in the history of this one.
-
----
-
-## Citation and license
-
-If you use this code, please cite the original Eva paper:
-
-```bibtex
-@inproceedings{chang2025eva,
-  title     = {Eva: Cost-Efficient Cloud-Based Cluster Scheduling},
-  author    = {Chang, Tzu-Tao and Venkataraman, Shivaram},
-  booktitle = {Proceedings of the 20th European Conference on Computer Systems (EuroSys)},
-  year      = {2025},
-  doi       = {10.1145/3689031.3717483}
-}
-```
-
-The trace is derived from the Alibaba `cluster-trace-gpu-v2023` dataset
-(Weng et al., USENIX ATC 2023).
-
-This repository is distributed under the Apache License 2.0, like the original
-Eva artifact (see `LICENSE`). Our changes to the original files are listed in
-this README.
