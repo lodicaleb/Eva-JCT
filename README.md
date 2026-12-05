@@ -49,6 +49,33 @@ durations and three with Gavel durations), Eva-JCT has a lower JCT than Eva on
 6 of 6 traces and a lower cost on 5 of 6
 (`src/simulation_experiments/seed_study_results_cloud/`).
 
+### Effect of α (200-job trace)
+
+200-job trace (`pai_200.json`, Gavel job durations), every value of α, from
+`src/simulation_experiments/small/summary.json`:
+
+| Scheduler | Total cost | Norm. cost | Cost vs Eva | Mean JCT | JCT vs Eva | Tasks / instance |
+|---|---:|---:|---:|---:|---:|---:|
+| No-Packing | $20,736 | 100% | +35.5% | 17.67 h | −10.1% | 1.00 |
+| Eva | $15,305 | 74% | — | 19.65 h | — | 1.51 |
+| Eva-JCT, α = 0 | $15,305 | 74% | 0.0% | 19.65 h | 0.0% | 1.51 |
+| Eva-JCT, α = 0.33 | $14,630 | 71% | −4.4% | 18.97 h | −3.5% | 1.83 |
+| **Eva-JCT, α = 0.5** | **$14,562** | **70%** | **−4.9%** | **18.72 h** | **−4.7%** | 1.76 |
+| Eva-JCT, α = 0.67 | $15,391 | 74% | +0.6% | 18.13 h | −7.7% | 1.37 |
+| Eva-JCT, α = 0.8 | $16,338 | 79% | +6.7% | 17.82 h | −9.3% | 1.11 |
+| Eva-JCT, α = 0.9 | $20,730 | 100% | +35.4% | 17.67 h | −10.1% | 1.00 |
+| Eva-JCT, α = 0.99 | $20,730 | 100% | +35.4% | 17.67 h | −10.1% | 1.00 |
+
+The table shows the whole range of the trade-off:
+
+- **α = 0** gives exactly the same result as Eva.
+- **α = 0.33 and 0.5** lower both cost and JCT compared with Eva; α = 0.5 is the
+  best on cost.
+- **α = 0.67 and 0.8** keep lowering JCT, but cost rises above Eva because fewer
+  tasks share instances.
+- **α = 0.9 and 0.99** stop packing completely (1.00 task per instance) and give
+  the same JCT as No-Packing, with a cost within $6 of it.
+
 ---
 
 ## What Eva-JCT changes
@@ -343,7 +370,7 @@ Results included in this repository:
 | Folder | Content |
 |---|---|
 | `simulation_experiments/alibaba/` | Full-trace runs: No-Packing, Eva, Eva-JCT with α = 0.33, 0.5, 0.67, 0.8 |
-| `simulation_experiments/small/` | 200-job runs |
+| `simulation_experiments/small/` | 200-job runs: No-Packing, Eva, Eva-JCT with α = 0, 0.33, 0.5, 0.67, 0.8, 0.9, 0.99 |
 | `simulation_experiments/seed_study_results_cloud/` | Multi-trace study and α sweep (summaries) |
 | `simulation_experiments/alibaba_results_cloud/` | Logs of early runs used to check the reproduction |
 

@@ -10,6 +10,17 @@
     "instances_launched": 219,
     "migrations_per_job": 4.555
   },
+  "Eva-JCT \u03b1=0.33": {
+    "cost": 14630.233826062182,
+    "tasks_per_instance": 1.8267516389705525,
+    "norm_tput": 0.9310694467271601,
+    "jct_h": 18.973794444444444,
+    "idle_h": 0.12721666666666667,
+    "finished_jobs": 200,
+    "total_jobs": 200,
+    "instances_launched": 196,
+    "migrations_per_job": 3.7
+  },
   "Eva-JCT \u03b1=0.5": {
     "cost": 14562.479125955662,
     "tasks_per_instance": 1.7615839947213079,
@@ -20,6 +31,61 @@
     "total_jobs": 200,
     "instances_launched": 160,
     "migrations_per_job": 2.695
+  },
+  "Eva-JCT \u03b1=0.67": {
+    "cost": 15391.362825965081,
+    "tasks_per_instance": 1.3692465951091817,
+    "norm_tput": 0.9692348264324838,
+    "jct_h": 18.134663888888888,
+    "idle_h": 0.08888750000000001,
+    "finished_jobs": 200,
+    "total_jobs": 200,
+    "instances_launched": 138,
+    "migrations_per_job": 1.0
+  },
+  "Eva-JCT \u03b1=0.8": {
+    "cost": 16338.411575977347,
+    "tasks_per_instance": 1.1058747119512982,
+    "norm_tput": 0.9884977143008683,
+    "jct_h": 17.81910138888889,
+    "idle_h": 0.09639166666666667,
+    "finished_jobs": 200,
+    "total_jobs": 200,
+    "instances_launched": 166,
+    "migrations_per_job": 0.51
+  },
+  "Eva-JCT \u03b1=0.99": {
+    "cost": 20729.776776120212,
+    "tasks_per_instance": 0.9959536608351574,
+    "norm_tput": 1.0,
+    "jct_h": 17.66552638888889,
+    "idle_h": 0.09565277777777778,
+    "finished_jobs": 200,
+    "total_jobs": 200,
+    "instances_launched": 188,
+    "migrations_per_job": 0.0
+  },
+  "Eva-JCT \u03b1=0.9": {
+    "cost": 20729.776776120212,
+    "tasks_per_instance": 0.9959536608351574,
+    "norm_tput": 1.0,
+    "jct_h": 17.66552638888889,
+    "idle_h": 0.09565277777777778,
+    "finished_jobs": 200,
+    "total_jobs": 200,
+    "instances_launched": 188,
+    "migrations_per_job": 0.0
+  },
+  "Eva-JCT \u03b1=0": {
+    "cost": 15305.251082885236,
+    "tasks_per_instance": 1.5121817600953924,
+    "norm_tput": 0.9113671444003663,
+    "jct_h": 19.65077638888889,
+    "idle_h": 0.15008194444444442,
+    "finished_jobs": 200,
+    "total_jobs": 200,
+    "instances_launched": 219,
+    "migrations_per_job": 4.555
   },
   "No-Packing": {
     "cost": 20736.376176120266,
