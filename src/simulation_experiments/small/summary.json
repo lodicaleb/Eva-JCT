@@ -1,0 +1,35 @@
+{
+  "Eva": {
+    "cost": 15305.251082885236,
+    "tasks_per_instance": 1.5121817600953924,
+    "norm_tput": 0.9113671444003663,
+    "jct_h": 19.65077638888889,
+    "idle_h": 0.15008194444444442,
+    "finished_jobs": 200,
+    "total_jobs": 200,
+    "instances_launched": 219,
+    "migrations_per_job": 4.555
+  },
+  "Eva-JCT \u03b2=1": {
+    "cost": 14562.479125955662,
+    "tasks_per_instance": 1.7615839947213079,
+    "norm_tput": 0.9461507482774257,
+    "jct_h": 18.72047361111111,
+    "idle_h": 0.10370416666666667,
+    "finished_jobs": 200,
+    "total_jobs": 200,
+    "instances_launched": 160,
+    "migrations_per_job": 2.695
+  },
+  "No-Packing": {
+    "cost": 20736.376176120266,
+    "tasks_per_instance": 0.9957377630234495,
+    "norm_tput": 1.0,
+    "jct_h": 17.669073611111113,
+    "idle_h": 0.0992,
+    "finished_jobs": 200,
+    "total_jobs": 200,
+    "instances_launched": 200,
+    "migrations_per_job": 0.0
+  }
+}

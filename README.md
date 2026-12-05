@@ -1,200 +1,392 @@
-# EuroSys '25 Eva Artifacts
-Eva is a system for cost-efficient hosting of batch jobs on the public cloud. This repository contains the artifacts for the EuroSys '25 submission.
+# Eva-JCT: Balancing Cost and Job Completion Time in Cloud-Based Cluster Scheduling
 
-## Eva Architecture
-Eva consists of the following:
-* Global Storage: A shared storage system that stores job artifacts provided by users and is accessible by all worker nodes.
-* Master Node: The master node manages job submission and scheduling while also coordinating with the cloud provider to launch and shut down worker nodes.
-* Worker Node: Each instance launched by the master node is a worker node. The worker node receives command from the master node to execute or terminate a job. To execute a job, the worker node fetches the job artifacts from the global storage. When the job is completed, the worker node syncs the job artifacts back to the global storage.
+This repository contains the code, traces, and results of our course project at
+Carleton University (Cloud and Data Center Networking):
 
-Current implementation of Eva uses Amazon S3 as global storage and Amazon EC2 as the cloud provider.
+1. **Reproduction** of the Alibaba production-trace simulation (6,274 jobs) of
+   *Eva: Cost-Efficient Cloud-Based Cluster Scheduling* (Chang and Venkataraman,
+   EuroSys 2025).
+2. **Eva-JCT**, an extension of Eva that puts job completion time (JCT) in the
+   scheduling objective, which the Eva paper leaves as future work.
 
-## Artifacts Evaluation
-We describe three experiments for artifacts evaluation. Experiment 1 demonstrates Eva's functionality with a small-scale physical experiment. Experiment 2 compares Eva with baselines using simulation on partial Alibaba trace. Experiment 3 compares Eva with baselines using simulation on the full Alibaba trace.
+It is built on the official Eva artifact,
+[uw-mad-dash/Eva](https://github.com/uw-mad-dash/Eva) (Apache 2.0). We kept only
+the files needed to run the simulation and added our own files, which are
+marked with ★ below.
 
-Since deploying Eva requires access to AWS EC2 and S3, we provide a pre-configured c7i.xlarge EC2 instance with 4 vCPUs and 8 GB of memory for running Experiment 1. This instance serves as the master node and has the necessary permissions to launch additional instances for creating a small cloud-based cluster and accessing S3. It will be available throughout the artifact evaluation period. Experiment 2 and 3 can be conducted either on this EC2 instance or local machine. We also describe how to set up Eva on your own in the next section, but this is not necessary for the artifact evaluation.
+**Authors:** Caleb Ludinga Lodi and Oluwakolade Ejiwunmi, School of Information
+Technology, Carleton University.
 
-### Experiment 1: Small Scale Physical Experiment 
+---
 
-We provide a pre-configured EC2 instance for running a small-scale experiment that demonstrates Eva’s functionality. The experiment should be about 20 minutes in total. The experiment includes three jobs:
+## Contents
 
-* Job0: a two-node ResNet-18 training on a subset of ImageNet. Submitted at time 20 seconds. Duration around 7 minutes.
-* Job1: a GraphSAGE model trained on OGBN-Arxiv. Submitted at time 30 seconds. Duration around 2 minutes.
-* Job2: an A3C agent trained for Pong. Submitted at time 40 seconds. Duration around 4 minutes.
+- [Main results](#main-results)
+- [What Eva-JCT changes](#what-eva-jct-changes)
+- [Installation](#installation)
+- [Running the experiments](#running-the-experiments)
+- [How a simulation works](#how-a-simulation-works)
+- [Repository structure and role of each file](#repository-structure-and-role-of-each-file)
+- [Outputs and metrics](#outputs-and-metrics)
+- [Files removed from the original artifact](#files-removed-from-the-original-artifact)
+- [Citation and license](#citation-and-license)
 
-The jobs have resource demands shown in Table 6. The scheduler does periodic scheduling every 1 minute, so all three jobs will be present at the first scheduling period. The experiment should launch a total of 4 worker nodes in total: a `p3.8xlarge` for hosting Job0 and Job1, a `c7i.xlarge` for hosting Job2, and, once Job1 completes, 2 `p3.2xlarge` for hosting the two tasks of Job0. The instance will be terminated once jobs are migrated to new instances or completed. 
+---
 
-Follow the following steps to run the experiment on the pre-configured EC2 instance:
+## Main results
 
-1. Contact the authors for the `eva_artifacts.pem` file. Place it at your home directory. Make sure the file has the correct permissions by running `chmod 400 eva_artifacts.pem`.
-2. On your local machine, run `ssh -i "eva_artifacts.pem" ubuntu@ec2-3-90-239-70.compute-1.amazonaws.com`. The remaining commands should be run on the EC2 instance.
-3. Run `cd eva/src`
-4. Run `./run_artifact_evaluation.sh` to launch the experiment. This will launch a tmux session. The left panel is the scheduler in execution. The right panel is jobs being submitted.
+Full Alibaba trace (6,274 jobs, Alibaba job durations), from
+`src/simulation_experiments/alibaba/summary.json`:
 
+| Scheduler | Total cost | Norm. cost | Mean JCT | JCT vs No-Packing | Tasks / instance | Migrations / job |
+|---|---:|---:|---:|---:|---:|---:|
+| No-Packing | $442,334 | 100.0% | 9.18 h | — | 0.99 | 0.00 |
+| Eva | $279,410 | 63.2% | 10.93 h | +19.1% | 2.44 | 3.88 |
+| Eva-JCT, β = 0.5 (α = 0.33) | $280,270 | 63.4% | 10.07 h | +9.7% | 1.99 | 1.30 |
+| **Eva-JCT, β = 1 (α = 0.5)** | **$273,761** | **61.9%** | **9.82 h** | **+7.0%** | 1.86 | 0.96 |
+| Eva-JCT, β = 2 (α = 0.67) | $275,940 | 62.4% | 9.60 h | +4.6% | 1.51 | 0.99 |
+| Eva-JCT, β = 4 (α = 0.8) | $299,286 | 67.7% | 9.42 h | +2.6% | 1.24 | 0.38 |
 
-### Experiment 2: Comparison with Baselines with Simulation on Partial Alibaba Trace
-To demonstrate the functionality of the simulator, on the same EC2 instance we provide scripts to run a trace with 200 jobs from Alibaba trace. The experiment includes five schedulers: `No-Packing`, `Eva`, `Stratus`, `Owl`, and `Synergy`. The experiment should take about 20 minutes to complete.
+With β = 1, Eva-JCT is **2.0% cheaper** than Eva and its mean JCT is **10.2%
+lower**. Most of the gain comes from fewer reconfigurations: migrations per job
+drop from 3.88 to 0.96. On six additional 200-job traces (three with Alibaba
+durations and three with Gavel durations), Eva-JCT has a lower JCT than Eva on
+6 of 6 traces and a lower cost on 5 of 6
+(`src/simulation_experiments/seed_study_results_cloud/`).
 
-Follow the following steps to run the experiment.
+Our No-Packing cost ($442K) is lower than the value reported in the Eva paper
+($480K), most likely because of a different instance-price configuration. All
+comparisons in this repository use the same configuration for every scheduler.
 
-#### On the EC2 Instance
-1. (If not done) Contact the authors for the `eva_artifacts.pem` file. Place it at your home directory.
-2. (If not done)  On your local machine, run `ssh -i "eva_artifacts.pem" ubuntu@ec2-3-90-239-70.compute-1.amazonaws.com`. The remaining commands should be run on the EC2 instance.
-3. Run `cd eva/src`
-4. Run `python experiment_driver_200.py`. This will run the same trace with 5 different schedulers: No-Packing (`NaiveScheduler`), Eva (`EVAGangScheduler`), Stratus (`StratusScheduler`), Owl (`OwlScheduler`) and Synergy (`SynergyScheduler`).
-5. After the simulation completes, the dollar cost will be printed. The full results will be saved in `simulation_expermients/<SCHEDULER>_pai_200`.
+---
 
-#### On Local Machine
-1. Clone this repository.
-2. `cd eva`
-3. `pip install -r requirements.txt`
-4. `cd src`
-5. Run `python experiment_driver_200.py`. This will run the same trace with 5 different schedulers: No-Packing (`NaiveScheduler`), Eva (`EVAGangScheduler`), Stratus (`StratusScheduler`), Owl (`OwlScheduler`) and Synergy (`SynergyScheduler`).
-6. After the simulation completes, the dollar cost will be printed. The full results will be saved in `simulation_expermients/<SCHEDULER>_pai_200`.
+## What Eva-JCT changes
 
-### Experiment 3: Simulation on Full Alibaba Trace
-To reproduce the results in Table 9, one can run the simulation on the full Alibaba trace. The experiment takes about 6 hours to complete on a c7i EC2 instance. The actual time may vary depending on the local machine.
+Eva minimizes the total provisioning cost, Σ cᵢ·tᵢ, over instances i. Eva-JCT
+minimizes a weighted sum of cost and job delay:
 
-#### On the EC2 Instance
-1. (If not done) Contact the authors for the `eva_artifacts.pem` file. Place it at your home directory.
-2. (If not done)  On your local machine, run `ssh -i "eva_artifacts.pem" ubuntu@ec2-3-90-239-70.compute-1.amazonaws.com`. The remaining commands should be run on the EC2 instance.
-3. Run `cd eva/src`
-4. Run `python experiment_driver_full.py`. This will run the same trace with 5 different schedulers: No-Packing (`NaiveScheduler`), Eva (`EVAGangScheduler`), Stratus (`StratusScheduler`), Owl (`OwlScheduler`) and Synergy (`SynergyScheduler`).
-5. After the simulation completes, the dollar cost will be printed. The full results will be saved in `simulation_expermients/<SCHEDULER>_pai_full`.
-
-#### On Local Machine
-1. Clone this repository.
-2. `cd eva`
-3. `pip install -r requirements.txt`
-4. `cd src`
-5. Run `python experiment_driver_full.py`. This will run the same trace with 5 different schedulers: No-Packing (`NaiveScheduler`), Eva (`EVAGangScheduler`), Stratus (`StratusScheduler`), Owl (`OwlScheduler`) and Synergy (`SynergyScheduler`).
-6. After the simulation completes, the dollar cost will be printed. The full results will be saved in `simulation_expermients/<SCHEDULER>_pai_full`.
-
-
-## Deploying Eva on Your Own
-Currently, Eva is designed to run on AWS EC2 and use S3 as the global storage. To deploy Eva on AWS, follow the steps below.
-
-### Eva Setup
-#### Install Eva on All Nodes
-Eventually, each node launched needs to have Eva installed. This can be done by preparing an AMI with Eva installed. To install Eva,
-clone this repository and run `pip install -r requirements.txt` and `pip install -r ami_requirements.txt`.
-
-In the future, we hope to make this step easier by making Eva a package that can be easily installed.
-
-#### Update `eva_config.json`
-This file contains the configuration for Eva. Update the following fields:
-* Update `eva_ip_addr`, `master_ip_addr`, `swarm_ip_addr` to the IP address of the Eva master node.
-* Update `bucket_name` to the name of the S3 bucket used. This will also be mounted on `~/mount` on every Eva worker node.
-
-#### Update `ec2_config.json`
-This file contains the configuration for EC2. Update the following fields:
-* Update `region` to the region where you want to launch the instances.
-* Update the content of `instance_types` to include the instance types that could be launched
-* For each instance type, specify
-    * `capacity`: list of `[GPU count, CPU count, Memory in GB]`
-    * `cost`: cost per hour 
-    * `family`: family of the instance type
-    * `ssh_user`: the username to run on the instance
-    * `launch_cfg`:
-        * `key_name`: key name. This key should be present on the both master node and worker nodes (currently through storing on ami) to ensure access to EC2 and S3 resources.
-        * `availability_zone`: default availability zone to launch the instance
-        * `ami_id`: the AMI ID to launch the instance
-        * `iam_role_name`: IAM role name. Make sure the role has access to S3 and EC2, and also passing role to the instance is enabled.
-        * `instance_type`: name of the instance type
-        * `instance_count`: number of instances to launch. Should be 1 in most cases.
-        * `security_group`: list of security group name
-
-#### Update `s3_config.json`
-This file contains the configuration for S3. Update the bucket name.
-
-### Jobs and Tasks
-All the artifacts for the job should be placed in a directory. The directory should contain a `config.json` file that specifies the following:
-* `name`: name of the job
-* `tasks`: a dictionary of following
-    * `name`: name of the task
-    * `dir`: directory containing the task, relative to the job directory. This directory should contain a `Dockerfile`
-    * `download_exclude_list`: list of files and directories to exclude from downloading from S3 under the same job directory. If left as empty list, all files will be downloaded.
-    * `demand`: a dictionary specifying resource demand for each instance type family that this task can be launched on. The key is the family name (e.g. `p3`) and the demand is a list of `[GPU count, CPU count, Memory in GB]`. Key can also be `any` to specify the demand for any instance type.
-    * `shm_size`: shared memory size in GB. This is used to set the shared memory size for the container.
-    * `full_throughput`: the throughput of the task when running on a single instance without co-location.
-* `support_throughput_aware`: whether or not this job has `eva_iterator` embedded in the code to track job throughput. If set to `false`, Eva will not track its throughput and thus will not be throughput and interference aware.
-* `init_delay`: the delay in seconds from when the job gets executed to when the job actually makes progress. This is used to help scheduler decide job migration overhead.
-* `fetch_delay`: the amount of time in seconds to download artifacts from S3. This is used to help scheduler decide job migration overhead.
-* `build_image_delay`: the amount of time in seconds to build the docker image. This is used to help scheduler decide job migration overhead.
-* `upload_delay`: the amount of time in seconds to upload artifacts to S3. This is used to help scheduler decide job migration overhead.
-* `duration`: (needed only for Stratus) the duration of the job in seconds
-* `kill_delay`: (needed only for simulation) the amount of time in seconds to kill the job.
-
-Under the job directory (e.g. `two_node_resnet18/`), there could be multiple task subdirectories (e.g. `task0/`, `task1/`). This could also be just the same as the job directory in the case of single-task jobs (e.g. `a3c/` for job directory and `./` for task directory). The task directory should contain a `Dockerfile` that specifies the container image to be built and run the container. During task execution, the following environment variables are set:
-* `NVIDIA_VISIBLE_DEVICES`: GPU IDs available to the task
-* `CUDA_VISIBLE_DEVICES`: same as `NVIDIA_VISIBLE_DEVICES`
-* `CPU_COUNT`: number of CPUs available to the task
-* `WORKER_ID`: job-specific task ID (unique among all tasks within a job)
-* `EVA_JOB_ID`: job ID
-* `EVA_TASK_ID`: task ID (unique among all tasks across all jobs)
-* `EVA_WORKER_IP_ADDR`: IP address of the worker node. This is used for `eva_iterator` to communicate with the worker node.
-* `EVA_WORKER_PORT`: port number of the worker node. This is used for `eva_iterator` to communicate with the worker node.
-* `EVA_ITERATOR_IP_ADDR`: IP address of the `eva_iterator` from the docker subnet.
-* `EVA_ITERATOR_PORT`: port number of the `eva_iterator`.
-* `EVA_START_TIMESTAMP`: start timestamp of the task in seconds since epoch. Used by `eva_iterator` to compute time elapsed.
-
-Exemplar jobs can be found in `eva/src/workloads`.
-### EVAIterator
-To allow Eva to track task throughput and be interference aware, embed the `eva_iterator` in your batch job. The `eva_iterator` is a Python class that is used to track the throughput of the task. It can be easily wrapped around existing `DataLoader` and used as typical `DataLoader`:
 ```
-dataloader = DataLoader(
-    ImageDataset(opt.dataset_path, transforms_=transforms_, unaligned=True),
-    batch_size=opt.batch_size,
-    shuffle=True,
-    num_workers=opt.num_workers,
-)
-dataloader = EVAIterator(dataloader)
+min (1 − α) · Σ cᵢ·tᵢ  +  α · Σ pⱼ·Δⱼ          α ∈ [0, 1),   β = α / (1 − α)
 ```
 
-### Execution
-To launch the Eva master, run
-```
-python eva_master.py --config-path eva/src/eva_config.json
-```
-Once the master start running, users can submit their jobs by running
-```
-python eva_submit.py --eva-ip-addr <EVA_IP_ADDR> --eva-port <EVA_PORT> --local-working-dir <LOCAL_JOB_DIR> --global-working-dir <JOB_DIR_ON_GLOBAL_STORAGE>
-```
-If the job is already in global storage at `<JOB_DIR_ON_GLOBAL_STORAGE>`, user can omit `--local-working-dir`. After the job is finished, the master will sync the job artifacts back to `<JOB_DIR_ON_GLOBAL_STORAGE>`.
+where Δⱼ is the delay added to job j by co-location slowdowns and migrations,
+and pⱼ is the job's reservation price. In the code this means three changes,
+all in `src/master/scheduler/eva_jct_scheduler.py`:
 
+1. **JCT-aware reservation price.** A task's value on an instance is
+   RP·[(1 + β)·tput − β], so slowdowns from co-location cost more as β grows.
+2. **Heavier migration cost.** The migration cost used by Eva's
+   Full-vs-Partial Reconfiguration decision is multiplied by (1 + β), so Eva-JCT
+   reconfigures less often.
+3. **Packing check.** A task is only packed onto an instance if this does not
+   lower the total JCT-aware value of the tasks already there.
 
+With β = 0 (α = 0), Eva-JCT behaves exactly like Eva; we checked that both give
+the same cost to the cent. The weight is passed as `jct_weight` = β.
 
-## Directory Structure
+---
+
+## Installation
+
+Python 3.10 is recommended. From the repository root:
+
+```bash
+pip install -r requirements.txt
 ```
-cloud_provisioner/              // code for cloud apis communicating with EC2. Can be modified to support other cloud providers.
-eva_iterator/                   // code for custom iterator that is embedded in user code to track job throughput
-master/                         // code for master
-    scheduler/                  // code for scheduler. Can be modified to implement different scheduling policies.
-pai_trace/                      // code for Alibaba PAI trace parsing and processing
-    traces/                     // processed Alibaba PAI traces
-parse_report/                   // code for parsing the experiment report
-rpc/                            // code for rpc used in all components
-simulation/                     // code for simulation, including generating trace, config used for simulation and measured contention map
-simulator/                      // code for simulator
-storage_manager/                // code for storage apis communicating with S3. Can be modified to support other storage providers.
-worker/                         // code for worker
-workloads/                      // code for jobs to be submitted to Eva
 
-eva_master.py                   // entry script for master
-eva_simulate.py                 // entry script for simulation
-eva_submit.py                   // entry script for submitting jobs to Eva
-eva_worker.py                   // entry script for worker
-experiment_driver_200.py        // entry script for running simulation experiments on partial Alibaba trace (Experiment 2)
-experiment_driver_full.py       // entry script for running simulation experiments on full Alibaba trace (Experiment 3)
-job_submission_driver.py        // entry script for running automatic job submission in physical experiments
-submission_manager.py           // submission interface used by Eva
+No cloud account is needed. The simulation runs entirely on your computer.
 
-run_artifact_evaluation.sh      // script for running the artifact evaluation small-scale experiment (Experiment 1)
-run_eva_simulate.sh             // script for running eva_simulate.py
-run_eva_submit.sh               // script for running eva_submit.py
-run_physical.sh                 // script for running eva_master.py to start physical experiments
+---
 
-ec2_config.json                 // configuration file for EC2
-eva_config.json                 // configuration file for Eva
-s3_config.json                  // configuration file for S3
+## Running the experiments
+
+**All commands are run from `src/`**, because the configuration files use paths
+relative to it.
+
+```bash
+cd src
 ```
+
+### 1. Quick test (200 jobs, about 3–5 minutes)
+
+```bash
+python experiment_driver_alibaba.py --durations small --schedulers NaiveScheduler EVAGangScheduler EVAJCTScheduler --out-dir simulation_experiments/test
+```
+
+Expected result (small differences of about 1% are normal between machines):
+
+| Scheduler | Total cost | Norm. | JCT (h) |
+|---|---:|---:|---:|
+| No-Packing | $20,736 | 100% | 17.67 |
+| Eva | ≈ $15,300 | ≈ 74% | ≈ 19.7 |
+| Eva-JCT β = 1 | ≈ $14,600 | ≈ 70% | ≈ 18.7 |
+
+### 2. Main experiment (6,274 jobs)
+
+```bash
+python experiment_driver_alibaba.py --schedulers NaiveScheduler EVAGangScheduler EVAJCTScheduler --jct-weights 0.5 1 2 4 --parallel 2
+```
+
+On a laptop, one full run takes about 1 h for No-Packing and 2–3.5 h for Eva or
+Eva-JCT. `--parallel 2` runs two simulations at the same time; use a higher
+value only if you have enough CPU cores and memory.
+Runs that already have a finished result are skipped, so you can stop and
+restart the command. Add `--rerun` to force them again.
+
+To print the results table again without running anything:
+
+```bash
+python experiment_driver_alibaba.py --summary-only
+```
+
+### 3. Multi-trace study and choice of β (200-job traces)
+
+```bash
+python run_seed_study.py --durations alibaba                            # No-Packing, Eva, Eva-JCT (β = 1) on 3 traces
+python run_seed_study.py --durations gavel                              # same with Gavel durations
+python run_seed_study.py --durations alibaba --beta-sweep 0.25 0.5 1 2 4  # sensitivity to β
+```
+
+### 4. Regenerating the traces (optional)
+
+The traces are already included. To rebuild them from the raw Alibaba data:
+
+```bash
+cd pai_trace
+python generate_alibaba_traces.py
+```
+
+The script checks that it regenerates the original `pai_full.json` exactly and
+prints duration statistics for both traces.
+
+### Main options of `experiment_driver_alibaba.py`
+
+| Option | Meaning |
+|---|---|
+| `--durations {alibaba,gavel,small}` | Trace: 6,274 jobs with Alibaba durations (default), 6,274 jobs with Gavel durations, or 200 jobs |
+| `--schedulers` | Any of `NaiveScheduler` (No-Packing), `EVAGangScheduler` (Eva), `EVAJCTScheduler` (Eva-JCT) |
+| `--jct-weights` | Values of β for Eva-JCT, one run per value (default `1`) |
+| `--parallel N` | Number of simulations run at the same time (default 2) |
+| `--out-dir` | Results folder (default `simulation_experiments/<durations>`) |
+| `--rerun` | Run again even if a finished result exists |
+| `--summary-only` | Only print the table from finished runs |
+
+---
+
+## How a simulation works
+
+```
+openb_pod_list_default.csv ─► trace_generator.py ─► pai_full_alibaba.json ─┐
+                                                                             │
+experiment_driver_alibaba.py ─► config.json ─► eva_simulate.py ◄────────────┘
+                                                   │   (one process per run)
+                     ┌─────────────────────────────┼──────────────────────────┐
+                     │  Simulator  ◄── gRPC ──►  Master ──► Scheduler          │
+                     │  (simulated cloud)        (cluster manager)             │
+                     │        └──► Submission manager ──┘                      │
+                     └─────────────────────────────────────────────────────────┘
+                                                   │
+                                     log.txt + report.json
+                                                   │
+                                     summarize_alibaba.py ─► summary.json / table
+```
+
+1. **Arrival.** The simulator advances time in one-second steps. When a job's
+   arrival time is reached, it submits the job to the submission manager,
+   which forwards it to the master.
+2. **Scheduling.** Every 300 simulated seconds the simulator starts a
+   scheduling round. The master gives the cluster state to the scheduler, which
+   returns a planned configuration: which instances to run and which tasks go on
+   each.
+3. **Commands.** The master turns the difference between the current and the
+   planned configuration into commands: launch or terminate an instance, start
+   its worker, launch or kill a task.
+4. **Delays.** The simulator completes each command after a realistic delay
+   (for example 22 s to start a `p3.2xlarge`, 51 s to start its worker, 100 s
+   for the worker to register) and then notifies the master.
+5. **Execution.** A running job progresses by its current throughput each
+   second. The throughput is 1 alone on an instance and lower when the task
+   shares the instance, according to slowdowns measured on real hardware.
+6. **Billing.** Each second, the per-second price of every running instance is
+   added to the total cost. The run ends when all jobs are done and no instance
+   is left.
+
+---
+
+## Repository structure and role of each file
+
+Files marked ★ were added by us; files marked ✎ were modified.
+
+```
+Eva-JCT/
+├── README.md ★               this file
+├── LICENSE                   Apache 2.0 license of the original Eva artifact
+├── requirements.txt          Python dependencies
+├── .gitignore
+├── paper/ ★                  LaTeX sources and PDFs of our paper and technical report
+└── src/                      all code; run every command from here
+    ├── eva_simulate.py
+    ├── submission_manager.py
+    ├── experiment_driver_alibaba.py ★
+    ├── experiment_driver_full.py
+    ├── run_seed_study.py ★
+    ├── simulator/
+    ├── master/
+    │   └── scheduler/
+    ├── cloud_provisioner/
+    ├── rpc/
+    ├── simulation/
+    │   ├── config/
+    │   └── contention_map/
+    ├── pai_trace/
+    │   └── traces/
+    ├── workloads/
+    ├── parse_report/
+    └── simulation_experiments/ ★
+```
+
+### Entry points and experiment scripts (`src/`)
+
+| File | Role |
+|---|---|
+| `eva_simulate.py` | Runs **one** simulation. Reads a JSON configuration, starts the simulator, the master, and the submission manager, and runs until all jobs are finished. |
+| `submission_manager.py` | Receives submitted jobs (here from the simulator) and forwards them to the master. |
+| `experiment_driver_alibaba.py` ★ | **Main script.** Picks a trace, creates one configuration per scheduler and β, runs the simulations in parallel, retries runs that fail at startup, skips finished runs, and prints the results table. |
+| `experiment_driver_full.py` | The authors' original driver. We reuse its `generate_config()` so our runs use exactly the authors' settings (300 s scheduling interval, 0.95 default slowdown, instance catalog, ports). |
+| `run_seed_study.py` ★ | Generates extra 200-job traces with different random seeds, runs No-Packing, Eva, and Eva-JCT on each, and compares them with Eva on the same trace. `--beta-sweep` runs the sensitivity study. |
+| `__init__.py` | Makes `src/` a Python package. |
+
+### Simulated cloud (`src/simulator/`)
+
+| File | Role |
+|---|---|
+| `simulator.py` | Main loop: advances time, triggers job arrivals and scheduling rounds, updates job progress and slowdowns, and adds up the cost. Prints the running cost every 10,000 simulated seconds and the final `Total cost`. |
+| `commands.py` | Commands the master can send (launch/terminate instance, start worker, launch/kill task) and the delay of each. |
+| `events.py` | Events that complete those commands, plus job arrival, scheduling round, and task completion. |
+| `job.py`, `task.py`, `instance.py`, `instance_type.py` | The simulator's view of jobs, tasks, instances, and instance types. |
+| `custom_logging.py` | Log format. |
+| `__init__.py` | Exposes `Simulator`. |
+
+### Cluster manager (`src/master/`)
+
+| File | Role |
+|---|---|
+| `master.py` | Keeps the cluster state, calls the scheduler every round, converts the plan into commands (its `_simulate_*` methods send them to the simulator instead of AWS), updates the throughput table, and writes `report.json`. |
+| `job.py`, `task.py`, `instance.py`, `command.py` | The master's view of jobs, tasks, instances, and commands, including a job's migration cost. |
+| `custom_logging.py`, `__init__.py` | Log format; exposes `Master`. |
+
+### Schedulers (`src/master/scheduler/`)
+
+| File | Class | Role |
+|---|---|---|
+| `scheduler.py` | `Scheduler` | Base class: common interface and feasibility checks. |
+| `naive_scheduler.py` | `NaiveScheduler` | **No-Packing** baseline: each task on its own cheapest instance. |
+| `eva_gang_scheduler.py` | `EVAGangScheduler` | **Eva**: reservation prices, Full and Partial Reconfiguration, migration-aware choice. |
+| `eva_jct_scheduler.py` ★ | `EVAJCTScheduler` | **Eva-JCT**: subclass of Eva with the three changes described above. |
+| `__init__.py` ✎ | | Imports the three schedulers so they can be selected by name in the configuration. |
+
+### Instance catalog and communication
+
+| File | Role |
+|---|---|
+| `cloud_provisioner/ec2_provisioner.py`, `instance_type.py`, `__init__.py` | Load the instance catalog (types, capacities, prices). In simulation mode nothing is sent to AWS. |
+| `cloud_provisioner/ec2_utils.py` | AWS helper functions; imported by the provisioner but not called in simulation. |
+| `rpc/*_client.py`, `rpc/*_server.py` | gRPC clients and servers that connect the simulator, master, submission manager, and event receiver. |
+| `rpc/*_pb2.py`, `rpc/*_pb2_grpc.py` | Code generated from the gRPC interface definitions. |
+| `rpc/worker_client.py`, `rpc/worker_pb2*.py` | Worker interface; not used in simulation but imported by `master.py`, so it must stay. |
+
+### Simulation inputs
+
+| File | Role |
+|---|---|
+| `simulation/config/ec2_config_virt.json` | Instance catalog: 21 AWS instance types (P3, C7i, R7i) with capacity [GPU, CPU, memory], hourly price, and launch delays. |
+| `simulation/contention_map/contention_map.pkl` | Throughputs measured on real instances for combinations of co-located workloads. Missing combinations use 0.95 per co-located task. |
+| `pai_trace/openb_pod_list_default.csv` | Raw Alibaba `cluster-trace-gpu-v2023` pod list. |
+| `pai_trace/trace_generator.py` | Turns pods into jobs: filters pods, draws Poisson arrivals (20 min mean), assigns one of 9 workloads, sets durations. |
+| `pai_trace/generate_alibaba_traces.py` ★ | Calls the generator with the paper's settings (seed 3) and writes both full traces. |
+| `pai_trace/traces/pai_full_alibaba.json` ★ | 6,274 jobs, Alibaba durations (main experiments). |
+| `pai_trace/traces/pai_full.json` | 6,274 jobs, Gavel durations (shipped with Eva). |
+| `pai_trace/traces/pai_200.json` | First 200 jobs of `pai_full.json` (quick test). |
+| `workloads/workload_catalog.json` | Resource demand, throughput, and delays of the 9 workloads, used by the trace generator. |
+
+Each job in a trace has an arrival time, a duration, a number of iterations, a
+standalone throughput, and one or more tasks with a demand
+`[GPUs, CPUs, memory GB]` and delays for fetching, killing, and uploading.
+
+### Analysis (`src/parse_report/`)
+
+| File | Role |
+|---|---|
+| `summarize_alibaba.py` ★ | Computes all metrics from `log.txt` and `report.json` (or `report.json.gz`) and prints the results table. |
+| `utils.py` | The authors' analysis module; imported by `experiment_driver_full.py`. |
+
+---
+
+## Outputs and metrics
+
+Each run writes a folder in `src/simulation_experiments/<trace>/`, named after
+the scheduler, β, and the trace, e.g.
+`alibaba/EVAJCTScheduler-beta1_pai_full_alibaba/`:
+
+| File | Content |
+|---|---|
+| `config.json` | Exact configuration of the run |
+| `log.txt` | Progress messages, running cost, and final `Total cost` |
+| `report.json.gz` | Full history of every job, task, and instance (compressed) |
+
+The folder also contains `summary.json` with the metrics of all runs.
+
+| Metric | Definition |
+|---|---|
+| Total cost | Sum over instances of hourly price × time the instance was up |
+| Norm. cost | Total cost / No-Packing total cost |
+| Tasks / instance | Running tasks divided by running instances, averaged every 300 s |
+| Norm. throughput | Mean throughput of running tasks relative to running alone |
+| JCT | Mean time from job arrival to job completion |
+| Idle time | JCT minus execution time (waiting and reconfiguration time) |
+
+Results included in this repository:
+
+| Folder | Content |
+|---|---|
+| `simulation_experiments/alibaba/` | Full-trace runs: No-Packing, Eva, Eva-JCT with β = 0.5, 1, 2, 4 |
+| `simulation_experiments/small/` | 200-job runs |
+| `simulation_experiments/seed_study_results_cloud/` | Multi-trace study and β sweep (summaries) |
+| `simulation_experiments/alibaba_results_cloud/` | Logs of early runs used to check the reproduction |
+
+---
+
+## Files removed from the original artifact
+
+The original Eva artifact also supports running jobs on real AWS instances.
+Those parts are not needed for the simulation and were removed: the real
+training code in `workloads/*/`, the worker node (`worker/`, `eva_iterator/`),
+S3 storage (`storage_manager/`), the programs and scripts for the real cluster
+(`eva_master.py`, `eva_worker.py`, `eva_submit.py`, `run_*.sh`, `Makefile`,
+AWS configuration files, `eurosys_artifacts_eval/`), the schedulers we did not
+study (Stratus, Synergy, Owl, Eva ablations), and old analysis scripts. They
+are still available in the [original repository](https://github.com/uw-mad-dash/Eva)
+and in the history of this one.
+
+---
+
+## Citation and license
+
+If you use this code, please cite the original Eva paper:
+
+```bibtex
+@inproceedings{chang2025eva,
+  title     = {Eva: Cost-Efficient Cloud-Based Cluster Scheduling},
+  author    = {Chang, Tzu-Tao and Venkataraman, Shivaram},
+  booktitle = {Proceedings of the 20th European Conference on Computer Systems (EuroSys)},
+  year      = {2025},
+  doi       = {10.1145/3689031.3717483}
+}
+```
+
+The trace is derived from the Alibaba `cluster-trace-gpu-v2023` dataset
+(Weng et al., USENIX ATC 2023).
+
+This repository is distributed under the Apache License 2.0, like the original
+Eva artifact (see `LICENSE`). Our changes to the original files are listed in
+this README.
