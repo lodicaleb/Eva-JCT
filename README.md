@@ -1,7 +1,6 @@
 # Eva-JCT: Balancing Cost and Job Completion Time in Cloud-Based Cluster Scheduling
 
-This repository contains the code, traces, and results of our course project at
-Carleton University (Cloud and Data Center Networking):
+This repository contains the code, traces, and results of our course project (Cloud and Data Center Networking):
 
 1. **Reproduction** of the Alibaba production-trace simulation (6,274 jobs) of
    *Eva: Cost-Efficient Cloud-Based Cluster Scheduling* (Chang and Venkataraman,
