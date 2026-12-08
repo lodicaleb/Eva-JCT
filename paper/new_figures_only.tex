@@ -1,0 +1,140 @@
+% ================================================================
+% FIG A -- Full trace: cost--JCT trade-off  (place in Sec. VI-B)
+% ================================================================
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth, height=5.6cm,
+  xlabel={Cost normalized to No-Packing (\%)},
+  ylabel={JCT increase vs.\ No-Packing (\%)},
+  xmin=59.8, xmax=69, ymin=0, ymax=22,
+  grid=major, grid style={gray!25},
+  tick label style={font=\scriptsize}, label style={font=\small},
+]
+% Eva-JCT curve (alpha = 0.33 ... 0.8), starting from Eva (alpha = 0)
+\addplot[black, line width=0.9pt, mark=*, mark size=2pt]
+  coordinates {(63.2,19.1) (63.4,9.7) (61.9,7.0) (62.4,4.6) (67.7,2.6)};
+% Eva highlighted
+\addplot[only marks, mark=square*, mark size=3pt, black] coordinates {(63.2,19.1)};
+\node[font=\scriptsize, anchor=west] at (axis cs:63.45,19.1) {Eva ($\alpha=0$)};
+\node[font=\scriptsize, anchor=west] at (axis cs:63.65,9.7)  {$\alpha=0.33$};
+\node[font=\scriptsize, anchor=east] at (axis cs:61.7,7.0)  {$\alpha=0.5$};
+\node[font=\scriptsize, anchor=south west] at (axis cs:62.5,4.9)  {$\alpha=0.67$};
+\node[font=\scriptsize, anchor=south east] at (axis cs:67.6,2.9) {$\alpha=0.8$};
+% "better" arrow
+\draw[-{Latex[length=2mm]}, gray, line width=0.8pt]
+  (axis cs:67.8,16) -- (axis cs:66.0,12) node[midway, right, font=\scriptsize, text=gray, xshift=2pt] {better};
+\end{axis}
+\end{tikzpicture}
+\caption{Cost--JCT trade-off on the full 6,274-job Alibaba-duration trace.
+Moving from Eva ($\alpha=0$) to $\alpha=0.5$ lowers both cost and JCT;
+lower-left is better. No-Packing lies at (100\%, 0\%), outside the plotted
+range.}
+\label{fig:fulltrace}
+\end{figure}
+
+% ================================================================
+% FIG B -- Per-trace consistency (place in Sec. VI-C)
+% ================================================================
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=7pt,
+  width=\columnwidth, height=5.2cm,
+  ylabel={Change vs.\ Eva (\%)},
+  symbolic x coords={A3,A4,A5,G3,G4,G5},
+  xtick=data,
+  xticklabels={Alibaba\\seed 3, Alibaba\\seed 4, Alibaba\\seed 5,
+               Gavel\\seed 3, Gavel\\seed 4, Gavel\\seed 5},
+  xticklabel style={align=center, font=\scriptsize},
+  ymin=-11, ymax=1.5,
+  enlarge x limits=0.1,
+  grid=major, grid style={gray!25},
+  legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south, legend columns=2,
+    /tikz/every even column/.append style={column sep=8pt}},
+  tick label style={font=\scriptsize}, label style={font=\small},
+]
+\addplot[fill=black, draw=black] coordinates
+  {(A3,-3.96) (A4,-3.81) (A5,0.05) (G3,-5.54) (G4,-1.62) (G5,-5.56)};
+\addplot[fill=gray!45, draw=black] coordinates
+  {(A3,-3.43) (A4,-5.87) (A5,-1.02) (G3,-9.60) (G4,-7.36) (G5,-8.38)};
+\draw[black, thin] (rel axis cs:0,0) -- (rel axis cs:1,0);
+\legend{Cost vs.\ Eva, JCT vs.\ Eva}
+\end{axis}
+\end{tikzpicture}
+\caption{Paired comparison of \EvaJCT{} ($\alpha=0.5$) with Eva on each of the
+six 200-job traces; negative is better. JCT improves on all six traces and
+cost on five, with a tie (+0.05\%) on Alibaba seed~5.}
+\label{fig:pertrace}
+\end{figure}
+
+% ================================================================
+% FIG C -- Reconfiguration churn (place in Sec. VI-E)
+% ================================================================
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=10pt,
+  width=\columnwidth, height=5.2cm,
+  ylabel={\EvaJCT{} relative to Eva (\%)},
+  symbolic x coords={mig,inst,full,time},
+  xtick=data,
+  xticklabels={Migrations\\per job, Instances\\launched, Full\\reconfigs, Decision\\time},
+  xticklabel style={align=center, font=\scriptsize},
+  ymin=0, ymax=125,
+  enlarge x limits=0.15,
+  grid=major, grid style={gray!25},
+  nodes near coords, nodes near coords style={font=\tiny},
+  legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south, legend columns=2,
+    /tikz/every even column/.append style={column sep=8pt}},
+  tick label style={font=\scriptsize}, label style={font=\small},
+]
+\addplot[fill=gray!45, draw=black] coordinates
+  {(mig,76) (inst,104) (full,85) (time,88)};
+\addplot[fill=black, draw=black] coordinates
+  {(mig,17) (inst,56) (full,20) (time,41)};
+\draw[black, dashed] (rel axis cs:0,0.8) -- (rel axis cs:1,0.8);
+\legend{Alibaba durations, Gavel durations}
+\end{axis}
+\end{tikzpicture}
+\caption{Reconfiguration activity of \EvaJCT{} ($\alpha=0.5$) as a percentage
+of Eva's (dashed line = 100\%), mean of three 200-job traces per duration
+model. With Gavel durations, \EvaJCT{} performs 83\% fewer migrations and
+80\% fewer full reconfigurations.}
+\label{fig:churn}
+\end{figure}
+
+% ================================================================
+% FIG D -- Reproduction vs. paper (place in Sec. VI-A)
+% ================================================================
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar=4pt, bar width=14pt,
+  width=\columnwidth, height=4.8cm,
+  ylabel={\%},
+  symbolic x coords={cost,jct},
+  xtick=data,
+  xticklabels={Eva cost normalized\\to No-Packing, Eva JCT increase\\vs.\ No-Packing},
+  xticklabel style={align=center, font=\scriptsize},
+  ymin=0, ymax=80,
+  enlarge x limits=0.5,
+  grid=major, grid style={gray!25},
+  nodes near coords, nodes near coords style={font=\scriptsize},
+  legend style={font=\scriptsize, at={(0.98,0.97)}, anchor=north east},
+  tick label style={font=\scriptsize}, label style={font=\small},
+]
+\addplot[fill=gray!45, draw=black] coordinates {(cost,60.4) (jct,14.9)};
+\addplot[fill=black, draw=black]   coordinates {(cost,63.2) (jct,19.1)};
+\legend{Paper~\cite{chang2025eva}, Ours}
+\end{axis}
+\end{tikzpicture}
+\caption{Reproduction of Eva on the 6,274-job Alibaba-duration trace:
+normalized cost and JCT increase relative to No-Packing, as reported in the
+paper and as measured in our reproduction.}
+\label{fig:repro}
+\end{figure}

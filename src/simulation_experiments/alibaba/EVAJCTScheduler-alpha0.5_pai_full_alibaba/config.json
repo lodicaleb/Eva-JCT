@@ -1,0 +1,42 @@
+{
+  "verbose": false,
+  "simulator_ip_addr": "localhost",
+  "simulator_port": 23949,
+  "event_receiver_ip_addr": "localhost",
+  "event_receiver_port": 23951,
+  "cloud_provisioner_config": "simulation/config/ec2_config_virt.json",
+  "workload_trace_config": "pai_trace/traces/pai_full_alibaba.json",
+  "eva_ip_addr": "localhost",
+  "eva_port": 20909,
+  "master_ip_addr": "localhost",
+  "master_port": 23689,
+  "worker_port": 24533,
+  "worker_working_dir": null,
+  "mount_dir": null,
+  "datasets_dir": null,
+  "swarm_ip_addr": null,
+  "swarm_port": null,
+  "docker_subnet": null,
+  "docker_iprange": null,
+  "scheduling_interval": 300,
+  "report_interval": 5000,
+  "report_file": "simulation_experiments\\alibaba\\EVAJCTScheduler-beta1_pai_full_alibaba\\report.json",
+  "mode": "simulation",
+  "cloud_provisioner": {
+    "class_name": "EC2Provisioner",
+    "args": {
+      "config_path": "simulation/config/ec2_config_virt.json"
+    }
+  },
+  "storage_manager": null,
+  "scheduler": {
+    "class_name": "EVAJCTScheduler",
+    "args": {
+      "jct_weight": 1.0
+    }
+  },
+  "ending_job_id": 9000,
+  "iterator_port": null,
+  "contention_factor": 0.95,
+  "contention_map_file": "simulation/contention_map/contention_map.pkl"
+}

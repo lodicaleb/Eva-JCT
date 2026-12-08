@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+*.log
+
+# Raw simulation reports are very large (up to 130 MB); they are stored compressed as report.json.gz
+report.json
+
+# Temporary test runs and generated traces
+src/simulation_experiments/test*/
+src/pai_trace/traces/seeds/
+
+# LaTeX build files
+*.aux
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.out
+*.bbl
+*.blg
+
+# Helper script used once to publish this repository
+prepare_github.ps1

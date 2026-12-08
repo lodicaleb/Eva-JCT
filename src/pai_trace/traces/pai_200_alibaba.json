@@ -1,0 +1,5402 @@
+{
+    "0": {
+        "name": "resnet18[0]",
+        "arrival_time": 960,
+        "duration": 12537496,
+        "init_delay": 80,
+        "full_throughput": 2.1,
+        "total_iters": 26328741,
+        "support_throughput_aware": true,
+        "tasks": {
+            "0": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        16
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 7,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "1": {
+        "name": "sage[0]",
+        "arrival_time": 2438,
+        "duration": 12475899,
+        "init_delay": 160,
+        "full_throughput": 2.433017451763153,
+        "total_iters": 30354079,
+        "support_throughput_aware": true,
+        "tasks": {
+            "1": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        6,
+                        12
+                    ]
+                },
+                "shm_size": 16,
+                "image_id": 5,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "2": {
+        "name": "gcn[0]",
+        "arrival_time": 2850,
+        "duration": 11344579,
+        "init_delay": 28,
+        "full_throughput": 0.16014614275523595,
+        "total_iters": 1816790,
+        "support_throughput_aware": true,
+        "tasks": {
+            "2": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        24
+                    ]
+                },
+                "shm_size": 8,
+                "image_id": 2,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "3": {
+        "name": "sage[0]",
+        "arrival_time": 3708,
+        "duration": 10212916,
+        "init_delay": 160,
+        "full_throughput": 2.433017451763153,
+        "total_iters": 24848202,
+        "support_throughput_aware": true,
+        "tasks": {
+            "3": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        6,
+                        12
+                    ]
+                },
+                "shm_size": 16,
+                "image_id": 5,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "4": {
+        "name": "resnet18[0]",
+        "arrival_time": 6390,
+        "duration": 10144876,
+        "init_delay": 80,
+        "full_throughput": 2.1,
+        "total_iters": 21304239,
+        "support_throughput_aware": true,
+        "tasks": {
+            "4": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        16
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 7,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "5": {
+        "name": "cyclegan[0]",
+        "arrival_time": 9109,
+        "duration": 10143286,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 11557282,
+        "support_throughput_aware": true,
+        "tasks": {
+            "5": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        0,
+                        20,
+                        64
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "6": {
+        "name": "seq[0]",
+        "arrival_time": 9270,
+        "duration": 8795833,
+        "init_delay": 12,
+        "full_throughput": 0.008324104361236095,
+        "total_iters": 73217,
+        "support_throughput_aware": true,
+        "tasks": {
+            "6": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        4,
+                        16
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 6,
+                "fetch_delay": 3,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "7": {
+        "name": "resnet18[0]",
+        "arrival_time": 9549,
+        "duration": 9883028,
+        "init_delay": 80,
+        "full_throughput": 2.1,
+        "total_iters": 20754358,
+        "support_throughput_aware": true,
+        "tasks": {
+            "7": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        16
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 7,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "8": {
+        "name": "resnet18[0]",
+        "arrival_time": 9612,
+        "duration": 8772762,
+        "init_delay": 80,
+        "full_throughput": 2.1,
+        "total_iters": 18422800,
+        "support_throughput_aware": true,
+        "tasks": {
+            "8": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        16
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 7,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "9": {
+        "name": "resnet18[0]",
+        "arrival_time": 10310,
+        "duration": 7927187,
+        "init_delay": 80,
+        "full_throughput": 2.1,
+        "total_iters": 16647092,
+        "support_throughput_aware": true,
+        "tasks": {
+            "9": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        16
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 7,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "10": {
+        "name": "openfoam[0]",
+        "arrival_time": 10346,
+        "duration": 4822053,
+        "init_delay": 1,
+        "full_throughput": 8.4,
+        "total_iters": 40505245,
+        "support_throughput_aware": true,
+        "tasks": {
+            "10": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        16,
+                        48
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 4,
+                "fetch_delay": 7,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 14
+            }
+        }
+    },
+    "11": {
+        "name": "sage[1]",
+        "arrival_time": 11078,
+        "duration": 6508423,
+        "init_delay": 160,
+        "full_throughput": 2.433017451763153,
+        "total_iters": 15835106,
+        "support_throughput_aware": true,
+        "tasks": {
+            "11": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        6,
+                        8
+                    ]
+                },
+                "shm_size": 16,
+                "image_id": 5,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "12": {
+        "name": "gcn[1]",
+        "arrival_time": 12335,
+        "duration": 4371052,
+        "init_delay": 28,
+        "full_throughput": 0.16014614275523595,
+        "total_iters": 700007,
+        "support_throughput_aware": true,
+        "tasks": {
+            "12": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        32
+                    ]
+                },
+                "shm_size": 8,
+                "image_id": 2,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "13": {
+        "name": "cyclegan[1]",
+        "arrival_time": 12727,
+        "duration": 3673289,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 4185353,
+        "support_throughput_aware": true,
+        "tasks": {
+            "13": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        16
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "14": {
+        "name": "sage[2]",
+        "arrival_time": 14080,
+        "duration": 3023633,
+        "init_delay": 160,
+        "full_throughput": 2.433017451763153,
+        "total_iters": 7356551,
+        "support_throughput_aware": true,
+        "tasks": {
+            "14": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        16,
+                        64
+                    ]
+                },
+                "shm_size": 16,
+                "image_id": 5,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "15": {
+        "name": "openfoam[0]",
+        "arrival_time": 15153,
+        "duration": 4506653,
+        "init_delay": 1,
+        "full_throughput": 8.4,
+        "total_iters": 37855885,
+        "support_throughput_aware": true,
+        "tasks": {
+            "15": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        16,
+                        48
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 4,
+                "fetch_delay": 7,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 14
+            }
+        }
+    },
+    "16": {
+        "name": "vit[0]",
+        "arrival_time": 15182,
+        "duration": 3940686,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 9261981,
+        "support_throughput_aware": true,
+        "tasks": {
+            "16": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        0,
+                        32,
+                        64
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "17": {
+        "name": "seq[1]",
+        "arrival_time": 16164,
+        "duration": 3425986,
+        "init_delay": 12,
+        "full_throughput": 0.008324104361236095,
+        "total_iters": 28518,
+        "support_throughput_aware": true,
+        "tasks": {
+            "17": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        6,
+                        6
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 6,
+                "fetch_delay": 3,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "18": {
+        "name": "vit[1]",
+        "arrival_time": 16524,
+        "duration": 3238910,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 7612564,
+        "support_throughput_aware": true,
+        "tasks": {
+            "18": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "19": {
+        "name": "vit[1]",
+        "arrival_time": 17168,
+        "duration": 3238837,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 7612392,
+        "support_throughput_aware": true,
+        "tasks": {
+            "19": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "20": {
+        "name": "vit[1]",
+        "arrival_time": 17568,
+        "duration": 3231253,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 7594567,
+        "support_throughput_aware": true,
+        "tasks": {
+            "20": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "21": {
+        "name": "cyclegan[2]",
+        "arrival_time": 18985,
+        "duration": 294651,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 335726,
+        "support_throughput_aware": true,
+        "tasks": {
+            "21": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        4,
+                        15
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "22": {
+        "name": "gcn[0]",
+        "arrival_time": 19682,
+        "duration": 3136123,
+        "init_delay": 28,
+        "full_throughput": 0.16014614275523595,
+        "total_iters": 502238,
+        "support_throughput_aware": true,
+        "tasks": {
+            "22": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        24
+                    ]
+                },
+                "shm_size": 8,
+                "image_id": 2,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "23": {
+        "name": "openfoam[0]",
+        "arrival_time": 19887,
+        "duration": 3084194,
+        "init_delay": 1,
+        "full_throughput": 8.4,
+        "total_iters": 25907229,
+        "support_throughput_aware": true,
+        "tasks": {
+            "23": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        16,
+                        48
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 4,
+                "fetch_delay": 7,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 14
+            }
+        }
+    },
+    "24": {
+        "name": "cyclegan[2]",
+        "arrival_time": 20831,
+        "duration": 374115,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 426267,
+        "support_throughput_aware": true,
+        "tasks": {
+            "24": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        4,
+                        15
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "25": {
+        "name": "a3c[0]",
+        "arrival_time": 22650,
+        "duration": 40752,
+        "init_delay": 10,
+        "full_throughput": 12.736207246780396,
+        "total_iters": 519025,
+        "support_throughput_aware": true,
+        "tasks": {
+            "25": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        16,
+                        32
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 0,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "26": {
+        "name": "vit[2]",
+        "arrival_time": 23089,
+        "duration": 31053,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 72985,
+        "support_throughput_aware": true,
+        "tasks": {
+            "26": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        1,
+                        2
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "27": {
+        "name": "a3c[0]",
+        "arrival_time": 23390,
+        "duration": 28777,
+        "init_delay": 10,
+        "full_throughput": 12.736207246780396,
+        "total_iters": 366509,
+        "support_throughput_aware": true,
+        "tasks": {
+            "27": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        16,
+                        32
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 0,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "28": {
+        "name": "cyclegan[2]",
+        "arrival_time": 23979,
+        "duration": 72698,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 82832,
+        "support_throughput_aware": true,
+        "tasks": {
+            "28": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        4,
+                        15
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "29": {
+        "name": "a3c[0]",
+        "arrival_time": 27285,
+        "duration": 9984,
+        "init_delay": 10,
+        "full_throughput": 12.736207246780396,
+        "total_iters": 127158,
+        "support_throughput_aware": true,
+        "tasks": {
+            "29": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        16,
+                        32
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 0,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "30": {
+        "name": "a3c[0]",
+        "arrival_time": 31760,
+        "duration": 33055,
+        "init_delay": 10,
+        "full_throughput": 12.736207246780396,
+        "total_iters": 420995,
+        "support_throughput_aware": true,
+        "tasks": {
+            "30": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        16,
+                        32
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 0,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "31": {
+        "name": "sage[0]",
+        "arrival_time": 33099,
+        "duration": 14699,
+        "init_delay": 160,
+        "full_throughput": 2.433017451763153,
+        "total_iters": 35762,
+        "support_throughput_aware": true,
+        "tasks": {
+            "31": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        6,
+                        12
+                    ]
+                },
+                "shm_size": 16,
+                "image_id": 5,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "32": {
+        "name": "a3c[0]",
+        "arrival_time": 35897,
+        "duration": 1155,
+        "init_delay": 10,
+        "full_throughput": 12.736207246780396,
+        "total_iters": 14710,
+        "support_throughput_aware": true,
+        "tasks": {
+            "32": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        16,
+                        32
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 0,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "33": {
+        "name": "a3c[0]",
+        "arrival_time": 38140,
+        "duration": 1517,
+        "init_delay": 10,
+        "full_throughput": 12.736207246780396,
+        "total_iters": 19320,
+        "support_throughput_aware": true,
+        "tasks": {
+            "33": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        16,
+                        32
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 0,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "34": {
+        "name": "a3c[0]",
+        "arrival_time": 38710,
+        "duration": 1104,
+        "init_delay": 10,
+        "full_throughput": 12.736207246780396,
+        "total_iters": 14060,
+        "support_throughput_aware": true,
+        "tasks": {
+            "34": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        16,
+                        32
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 0,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "35": {
+        "name": "gpt2[0]",
+        "arrival_time": 38826,
+        "duration": 383,
+        "init_delay": 15,
+        "full_throughput": 3.305535078048706,
+        "total_iters": 1266,
+        "support_throughput_aware": true,
+        "tasks": {
+            "35": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        4,
+                        23
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 3,
+                "fetch_delay": 10,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 20
+            }
+        }
+    },
+    "36": {
+        "name": "cyclegan[2]",
+        "arrival_time": 40097,
+        "duration": 7300,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 8317,
+        "support_throughput_aware": true,
+        "tasks": {
+            "36": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        4,
+                        15
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "37": {
+        "name": "vit[1]",
+        "arrival_time": 41077,
+        "duration": 6936,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 16302,
+        "support_throughput_aware": true,
+        "tasks": {
+            "37": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "38": {
+        "name": "resnet18[1]",
+        "arrival_time": 41615,
+        "duration": 21598,
+        "init_delay": 80,
+        "full_throughput": 2.1,
+        "total_iters": 45355,
+        "support_throughput_aware": true,
+        "tasks": {
+            "38": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        6,
+                        18
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 7,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "39": {
+        "name": "openfoam[1]",
+        "arrival_time": 41921,
+        "duration": 21735,
+        "init_delay": 1,
+        "full_throughput": 8.4,
+        "total_iters": 182574,
+        "support_throughput_aware": true,
+        "tasks": {
+            "39": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        0,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 4,
+                "fetch_delay": 7,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 14
+            }
+        }
+    },
+    "40": {
+        "name": "openfoam[1]",
+        "arrival_time": 42547,
+        "duration": 21734,
+        "init_delay": 1,
+        "full_throughput": 8.4,
+        "total_iters": 182565,
+        "support_throughput_aware": true,
+        "tasks": {
+            "40": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        0,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 4,
+                "fetch_delay": 7,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 14
+            }
+        }
+    },
+    "41": {
+        "name": "openfoam[1]",
+        "arrival_time": 43307,
+        "duration": 21658,
+        "init_delay": 1,
+        "full_throughput": 8.4,
+        "total_iters": 181927,
+        "support_throughput_aware": true,
+        "tasks": {
+            "41": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        0,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 4,
+                "fetch_delay": 7,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 14
+            }
+        }
+    },
+    "42": {
+        "name": "cyclegan[2]",
+        "arrival_time": 43683,
+        "duration": 3673,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 4185,
+        "support_throughput_aware": true,
+        "tasks": {
+            "42": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        4,
+                        15
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "43": {
+        "name": "cyclegan[2]",
+        "arrival_time": 44097,
+        "duration": 3671,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 4182,
+        "support_throughput_aware": true,
+        "tasks": {
+            "43": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        4,
+                        15
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "44": {
+        "name": "resnet18[0]",
+        "arrival_time": 44831,
+        "duration": 67500,
+        "init_delay": 80,
+        "full_throughput": 2.1,
+        "total_iters": 141750,
+        "support_throughput_aware": true,
+        "tasks": {
+            "44": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        16
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 7,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "45": {
+        "name": "vit[3]",
+        "arrival_time": 47195,
+        "duration": 3737,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 8783,
+        "support_throughput_aware": true,
+        "tasks": {
+            "45": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        4,
+                        24
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "46": {
+        "name": "gpt2[1]",
+        "arrival_time": 48254,
+        "duration": 115,
+        "init_delay": 15,
+        "full_throughput": 3.305535078048706,
+        "total_iters": 380,
+        "support_throughput_aware": true,
+        "tasks": {
+            "46": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        48
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 3,
+                "fetch_delay": 10,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 20
+            }
+        }
+    },
+    "47": {
+        "name": "cyclegan[1]",
+        "arrival_time": 48654,
+        "duration": 1852,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 2110,
+        "support_throughput_aware": true,
+        "tasks": {
+            "47": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        16
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "48": {
+        "name": "cyclegan[3]",
+        "arrival_time": 49045,
+        "duration": 1727,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 1967,
+        "support_throughput_aware": true,
+        "tasks": {
+            "48": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        46
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "49": {
+        "name": "openfoam[1]",
+        "arrival_time": 49773,
+        "duration": 12933,
+        "init_delay": 1,
+        "full_throughput": 8.4,
+        "total_iters": 108637,
+        "support_throughput_aware": true,
+        "tasks": {
+            "49": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        0,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 4,
+                "fetch_delay": 7,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 14
+            }
+        }
+    },
+    "50": {
+        "name": "cyclegan[3]",
+        "arrival_time": 50049,
+        "duration": 125,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 142,
+        "support_throughput_aware": true,
+        "tasks": {
+            "50": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        46
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "51": {
+        "name": "gcn[0]",
+        "arrival_time": 50318,
+        "duration": 41190,
+        "init_delay": 28,
+        "full_throughput": 0.16014614275523595,
+        "total_iters": 6596,
+        "support_throughput_aware": true,
+        "tasks": {
+            "51": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        24
+                    ]
+                },
+                "shm_size": 8,
+                "image_id": 2,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "52": {
+        "name": "a3c[0]",
+        "arrival_time": 51184,
+        "duration": 841,
+        "init_delay": 10,
+        "full_throughput": 12.736207246780396,
+        "total_iters": 10711,
+        "support_throughput_aware": true,
+        "tasks": {
+            "52": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        16,
+                        32
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 0,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "53": {
+        "name": "resnet18[0]",
+        "arrival_time": 51294,
+        "duration": 1380,
+        "init_delay": 80,
+        "full_throughput": 2.1,
+        "total_iters": 2898,
+        "support_throughput_aware": true,
+        "tasks": {
+            "53": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        16
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 7,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "54": {
+        "name": "cyclegan[4]",
+        "arrival_time": 52087,
+        "duration": 134,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 152,
+        "support_throughput_aware": true,
+        "tasks": {
+            "54": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        19,
+                        63
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "55": {
+        "name": "cyclegan[4]",
+        "arrival_time": 52626,
+        "duration": 37,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 42,
+        "support_throughput_aware": true,
+        "tasks": {
+            "55": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        19,
+                        63
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "56": {
+        "name": "sage[2]",
+        "arrival_time": 54102,
+        "duration": 7681,
+        "init_delay": 160,
+        "full_throughput": 2.433017451763153,
+        "total_iters": 18688,
+        "support_throughput_aware": true,
+        "tasks": {
+            "56": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        16,
+                        64
+                    ]
+                },
+                "shm_size": 16,
+                "image_id": 5,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "57": {
+        "name": "cyclegan[1]",
+        "arrival_time": 55750,
+        "duration": 1219,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 1388,
+        "support_throughput_aware": true,
+        "tasks": {
+            "57": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        16
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "58": {
+        "name": "sage[2]",
+        "arrival_time": 57160,
+        "duration": 1220,
+        "init_delay": 160,
+        "full_throughput": 2.433017451763153,
+        "total_iters": 2968,
+        "support_throughput_aware": true,
+        "tasks": {
+            "58": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        16,
+                        64
+                    ]
+                },
+                "shm_size": 16,
+                "image_id": 5,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "59": {
+        "name": "a3c[0]",
+        "arrival_time": 58562,
+        "duration": 1329,
+        "init_delay": 10,
+        "full_throughput": 12.736207246780396,
+        "total_iters": 16926,
+        "support_throughput_aware": true,
+        "tasks": {
+            "59": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        16,
+                        32
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 0,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "60": {
+        "name": "vit[1]",
+        "arrival_time": 59124,
+        "duration": 432,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 1015,
+        "support_throughput_aware": true,
+        "tasks": {
+            "60": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "61": {
+        "name": "seq[1]",
+        "arrival_time": 60447,
+        "duration": 929,
+        "init_delay": 12,
+        "full_throughput": 0.008324104361236095,
+        "total_iters": 7,
+        "support_throughput_aware": true,
+        "tasks": {
+            "61": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        6,
+                        6
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 6,
+                "fetch_delay": 3,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "62": {
+        "name": "cyclegan[2]",
+        "arrival_time": 60946,
+        "duration": 791,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 901,
+        "support_throughput_aware": true,
+        "tasks": {
+            "62": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        4,
+                        15
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "63": {
+        "name": "vit[1]",
+        "arrival_time": 61966,
+        "duration": 210,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 493,
+        "support_throughput_aware": true,
+        "tasks": {
+            "63": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "64": {
+        "name": "sage[3]",
+        "arrival_time": 62439,
+        "duration": 110,
+        "init_delay": 160,
+        "full_throughput": 2.433017451763153,
+        "total_iters": 267,
+        "support_throughput_aware": true,
+        "tasks": {
+            "64": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        5,
+                        11
+                    ]
+                },
+                "shm_size": 16,
+                "image_id": 5,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "65": {
+        "name": "cyclegan[3]",
+        "arrival_time": 63146,
+        "duration": 59,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 67,
+        "support_throughput_aware": true,
+        "tasks": {
+            "65": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        46
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "66": {
+        "name": "cyclegan[3]",
+        "arrival_time": 63222,
+        "duration": 2137,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 2434,
+        "support_throughput_aware": true,
+        "tasks": {
+            "66": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        46
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "67": {
+        "name": "cyclegan[3]",
+        "arrival_time": 63556,
+        "duration": 43,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 48,
+        "support_throughput_aware": true,
+        "tasks": {
+            "67": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        46
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "68": {
+        "name": "vit[1]",
+        "arrival_time": 67830,
+        "duration": 216,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 507,
+        "support_throughput_aware": true,
+        "tasks": {
+            "68": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "69": {
+        "name": "cyclegan[4]",
+        "arrival_time": 68144,
+        "duration": 104,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 118,
+        "support_throughput_aware": true,
+        "tasks": {
+            "69": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        19,
+                        63
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "70": {
+        "name": "cyclegan[4]",
+        "arrival_time": 69555,
+        "duration": 77,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 87,
+        "support_throughput_aware": true,
+        "tasks": {
+            "70": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        19,
+                        63
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "71": {
+        "name": "vit[1]",
+        "arrival_time": 70817,
+        "duration": 15,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 35,
+        "support_throughput_aware": true,
+        "tasks": {
+            "71": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "72": {
+        "name": "vit[1]",
+        "arrival_time": 72361,
+        "duration": 576,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 1353,
+        "support_throughput_aware": true,
+        "tasks": {
+            "72": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "73": {
+        "name": "sage[4]",
+        "arrival_time": 73135,
+        "duration": 68,
+        "init_delay": 160,
+        "full_throughput": 2.433017451763153,
+        "total_iters": 165,
+        "support_throughput_aware": true,
+        "tasks": {
+            "73": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        16,
+                        57
+                    ]
+                },
+                "shm_size": 16,
+                "image_id": 5,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "74": {
+        "name": "gpt2[2]",
+        "arrival_time": 74224,
+        "duration": 105,
+        "init_delay": 15,
+        "full_throughput": 3.305535078048706,
+        "total_iters": 347,
+        "support_throughput_aware": true,
+        "tasks": {
+            "74": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        10,
+                        41
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 3,
+                "fetch_delay": 10,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 20
+            }
+        }
+    },
+    "75": {
+        "name": "resnet18[0]",
+        "arrival_time": 74308,
+        "duration": 1081,
+        "init_delay": 80,
+        "full_throughput": 2.1,
+        "total_iters": 2270,
+        "support_throughput_aware": true,
+        "tasks": {
+            "75": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        16
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 7,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "76": {
+        "name": "vit[1]",
+        "arrival_time": 74398,
+        "duration": 59,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 138,
+        "support_throughput_aware": true,
+        "tasks": {
+            "76": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "77": {
+        "name": "vit[1]",
+        "arrival_time": 74664,
+        "duration": 45,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 105,
+        "support_throughput_aware": true,
+        "tasks": {
+            "77": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "78": {
+        "name": "cyclegan[4]",
+        "arrival_time": 74862,
+        "duration": 56,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 63,
+        "support_throughput_aware": true,
+        "tasks": {
+            "78": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        19,
+                        63
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "79": {
+        "name": "cyclegan[4]",
+        "arrival_time": 74988,
+        "duration": 93,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 105,
+        "support_throughput_aware": true,
+        "tasks": {
+            "79": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        19,
+                        63
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "80": {
+        "name": "cyclegan[2]",
+        "arrival_time": 75155,
+        "duration": 3614,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 4117,
+        "support_throughput_aware": true,
+        "tasks": {
+            "80": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        4,
+                        15
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "81": {
+        "name": "cyclegan[2]",
+        "arrival_time": 76122,
+        "duration": 3614,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 4117,
+        "support_throughput_aware": true,
+        "tasks": {
+            "81": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        4,
+                        15
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "82": {
+        "name": "vit[1]",
+        "arrival_time": 76371,
+        "duration": 105,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 246,
+        "support_throughput_aware": true,
+        "tasks": {
+            "82": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "83": {
+        "name": "vit[1]",
+        "arrival_time": 80018,
+        "duration": 128,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 300,
+        "support_throughput_aware": true,
+        "tasks": {
+            "83": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "84": {
+        "name": "gpt2[2]",
+        "arrival_time": 81391,
+        "duration": 239,
+        "init_delay": 15,
+        "full_throughput": 3.305535078048706,
+        "total_iters": 790,
+        "support_throughput_aware": true,
+        "tasks": {
+            "84": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        10,
+                        41
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 3,
+                "fetch_delay": 10,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 20
+            }
+        }
+    },
+    "85": {
+        "name": "vit[1]",
+        "arrival_time": 82325,
+        "duration": 184,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 432,
+        "support_throughput_aware": true,
+        "tasks": {
+            "85": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "86": {
+        "name": "sage[5]",
+        "arrival_time": 83799,
+        "duration": 1199,
+        "init_delay": 160,
+        "full_throughput": 2.433017451763153,
+        "total_iters": 2917,
+        "support_throughput_aware": true,
+        "tasks": {
+            "86": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        32
+                    ]
+                },
+                "shm_size": 16,
+                "image_id": 5,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "87": {
+        "name": "seq[1]",
+        "arrival_time": 84167,
+        "duration": 599,
+        "init_delay": 12,
+        "full_throughput": 0.008324104361236095,
+        "total_iters": 4,
+        "support_throughput_aware": true,
+        "tasks": {
+            "87": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        6,
+                        6
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 6,
+                "fetch_delay": 3,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "88": {
+        "name": "vit[1]",
+        "arrival_time": 87303,
+        "duration": 19425,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 45655,
+        "support_throughput_aware": true,
+        "tasks": {
+            "88": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "89": {
+        "name": "gcn[0]",
+        "arrival_time": 89496,
+        "duration": 957,
+        "init_delay": 28,
+        "full_throughput": 0.16014614275523595,
+        "total_iters": 153,
+        "support_throughput_aware": true,
+        "tasks": {
+            "89": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        24
+                    ]
+                },
+                "shm_size": 8,
+                "image_id": 2,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "90": {
+        "name": "sage[6]",
+        "arrival_time": 91051,
+        "duration": 598,
+        "init_delay": 160,
+        "full_throughput": 2.433017451763153,
+        "total_iters": 1454,
+        "support_throughput_aware": true,
+        "tasks": {
+            "90": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        15
+                    ]
+                },
+                "shm_size": 16,
+                "image_id": 5,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "91": {
+        "name": "cyclegan[2]",
+        "arrival_time": 91836,
+        "duration": 1133,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 1290,
+        "support_throughput_aware": true,
+        "tasks": {
+            "91": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        4,
+                        15
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "92": {
+        "name": "cyclegan[2]",
+        "arrival_time": 94051,
+        "duration": 545,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 620,
+        "support_throughput_aware": true,
+        "tasks": {
+            "92": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        4,
+                        15
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "93": {
+        "name": "vit[1]",
+        "arrival_time": 95690,
+        "duration": 333,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 782,
+        "support_throughput_aware": true,
+        "tasks": {
+            "93": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "94": {
+        "name": "vit[1]",
+        "arrival_time": 96986,
+        "duration": 271,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 636,
+        "support_throughput_aware": true,
+        "tasks": {
+            "94": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "95": {
+        "name": "vit[3]",
+        "arrival_time": 99930,
+        "duration": 4188,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 9843,
+        "support_throughput_aware": true,
+        "tasks": {
+            "95": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        4,
+                        24
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "96": {
+        "name": "cyclegan[4]",
+        "arrival_time": 101135,
+        "duration": 105,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 119,
+        "support_throughput_aware": true,
+        "tasks": {
+            "96": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        19,
+                        63
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "97": {
+        "name": "vit[1]",
+        "arrival_time": 101681,
+        "duration": 145,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 340,
+        "support_throughput_aware": true,
+        "tasks": {
+            "97": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "98": {
+        "name": "cyclegan[4]",
+        "arrival_time": 102647,
+        "duration": 85,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 96,
+        "support_throughput_aware": true,
+        "tasks": {
+            "98": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        19,
+                        63
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "99": {
+        "name": "vit[1]",
+        "arrival_time": 102909,
+        "duration": 19302,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 45366,
+        "support_throughput_aware": true,
+        "tasks": {
+            "99": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "100": {
+        "name": "vit[1]",
+        "arrival_time": 103165,
+        "duration": 19190,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 45103,
+        "support_throughput_aware": true,
+        "tasks": {
+            "100": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "101": {
+        "name": "cyclegan[4]",
+        "arrival_time": 104718,
+        "duration": 47,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 53,
+        "support_throughput_aware": true,
+        "tasks": {
+            "101": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        19,
+                        63
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "102": {
+        "name": "cyclegan[1]",
+        "arrival_time": 106562,
+        "duration": 1801,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 2052,
+        "support_throughput_aware": true,
+        "tasks": {
+            "102": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        16
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "103": {
+        "name": "vit[1]",
+        "arrival_time": 110857,
+        "duration": 635,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 1492,
+        "support_throughput_aware": true,
+        "tasks": {
+            "103": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "104": {
+        "name": "cyclegan[4]",
+        "arrival_time": 113141,
+        "duration": 1515,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 1726,
+        "support_throughput_aware": true,
+        "tasks": {
+            "104": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        19,
+                        63
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "105": {
+        "name": "resnet18[0]",
+        "arrival_time": 114082,
+        "duration": 10499,
+        "init_delay": 80,
+        "full_throughput": 2.1,
+        "total_iters": 22047,
+        "support_throughput_aware": true,
+        "tasks": {
+            "105": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        16
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 7,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "106": {
+        "name": "sage[0]",
+        "arrival_time": 114195,
+        "duration": 7799,
+        "init_delay": 160,
+        "full_throughput": 2.433017451763153,
+        "total_iters": 18975,
+        "support_throughput_aware": true,
+        "tasks": {
+            "106": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        6,
+                        12
+                    ]
+                },
+                "shm_size": 16,
+                "image_id": 5,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "107": {
+        "name": "sage[6]",
+        "arrival_time": 115000,
+        "duration": 539,
+        "init_delay": 160,
+        "full_throughput": 2.433017451763153,
+        "total_iters": 1311,
+        "support_throughput_aware": true,
+        "tasks": {
+            "107": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        15
+                    ]
+                },
+                "shm_size": 16,
+                "image_id": 5,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "108": {
+        "name": "sage[7]",
+        "arrival_time": 118157,
+        "duration": 957,
+        "init_delay": 160,
+        "full_throughput": 2.433017451763153,
+        "total_iters": 2328,
+        "support_throughput_aware": true,
+        "tasks": {
+            "108": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        4,
+                        31
+                    ]
+                },
+                "shm_size": 16,
+                "image_id": 5,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "109": {
+        "name": "a3c[0]",
+        "arrival_time": 120016,
+        "duration": 1382,
+        "init_delay": 10,
+        "full_throughput": 12.736207246780396,
+        "total_iters": 17601,
+        "support_throughput_aware": true,
+        "tasks": {
+            "109": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        16,
+                        32
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 0,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "110": {
+        "name": "a3c[0]",
+        "arrival_time": 120812,
+        "duration": 1379,
+        "init_delay": 10,
+        "full_throughput": 12.736207246780396,
+        "total_iters": 17563,
+        "support_throughput_aware": true,
+        "tasks": {
+            "110": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        16,
+                        32
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 0,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "111": {
+        "name": "cyclegan[4]",
+        "arrival_time": 121541,
+        "duration": 91,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 103,
+        "support_throughput_aware": true,
+        "tasks": {
+            "111": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        19,
+                        63
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "112": {
+        "name": "cyclegan[4]",
+        "arrival_time": 121837,
+        "duration": 92,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 104,
+        "support_throughput_aware": true,
+        "tasks": {
+            "112": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        19,
+                        63
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "113": {
+        "name": "vit[1]",
+        "arrival_time": 122071,
+        "duration": 301,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 707,
+        "support_throughput_aware": true,
+        "tasks": {
+            "113": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "114": {
+        "name": "a3c[0]",
+        "arrival_time": 122162,
+        "duration": 1018,
+        "init_delay": 10,
+        "full_throughput": 12.736207246780396,
+        "total_iters": 12965,
+        "support_throughput_aware": true,
+        "tasks": {
+            "114": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        16,
+                        32
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 0,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "115": {
+        "name": "openfoam[2]",
+        "arrival_time": 124837,
+        "duration": 18402,
+        "init_delay": 1,
+        "full_throughput": 8.4,
+        "total_iters": 154576,
+        "support_throughput_aware": true,
+        "tasks": {
+            "115": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        6,
+                        23
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 4,
+                "fetch_delay": 7,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 14
+            }
+        }
+    },
+    "116": {
+        "name": "vit[1]",
+        "arrival_time": 126064,
+        "duration": 13080,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 30742,
+        "support_throughput_aware": true,
+        "tasks": {
+            "116": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "117": {
+        "name": "cyclegan[2]",
+        "arrival_time": 126250,
+        "duration": 17388,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 19811,
+        "support_throughput_aware": true,
+        "tasks": {
+            "117": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        4,
+                        15
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "118": {
+        "name": "cyclegan[2]",
+        "arrival_time": 126891,
+        "duration": 2175,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 2478,
+        "support_throughput_aware": true,
+        "tasks": {
+            "118": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        4,
+                        15
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "119": {
+        "name": "resnet18[1]",
+        "arrival_time": 126952,
+        "duration": 2371,
+        "init_delay": 80,
+        "full_throughput": 2.1,
+        "total_iters": 4979,
+        "support_throughput_aware": true,
+        "tasks": {
+            "119": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        6,
+                        18
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 7,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "120": {
+        "name": "gcn[2]",
+        "arrival_time": 127234,
+        "duration": 3719,
+        "init_delay": 28,
+        "full_throughput": 0.16014614275523595,
+        "total_iters": 595,
+        "support_throughput_aware": true,
+        "tasks": {
+            "120": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        64
+                    ]
+                },
+                "shm_size": 8,
+                "image_id": 2,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "121": {
+        "name": "gcn[0]",
+        "arrival_time": 128808,
+        "duration": 145258,
+        "init_delay": 28,
+        "full_throughput": 0.16014614275523595,
+        "total_iters": 23262,
+        "support_throughput_aware": true,
+        "tasks": {
+            "121": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        24
+                    ]
+                },
+                "shm_size": 8,
+                "image_id": 2,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "122": {
+        "name": "openfoam[3]",
+        "arrival_time": 130072,
+        "duration": 6070,
+        "init_delay": 1,
+        "full_throughput": 8.4,
+        "total_iters": 50988,
+        "support_throughput_aware": true,
+        "tasks": {
+            "122": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        4,
+                        30
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 4,
+                "fetch_delay": 7,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 14
+            }
+        }
+    },
+    "123": {
+        "name": "gcn[2]",
+        "arrival_time": 130854,
+        "duration": 844,
+        "init_delay": 28,
+        "full_throughput": 0.16014614275523595,
+        "total_iters": 135,
+        "support_throughput_aware": true,
+        "tasks": {
+            "123": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        64
+                    ]
+                },
+                "shm_size": 8,
+                "image_id": 2,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "124": {
+        "name": "a3c[0]",
+        "arrival_time": 131240,
+        "duration": 19,
+        "init_delay": 10,
+        "full_throughput": 12.736207246780396,
+        "total_iters": 241,
+        "support_throughput_aware": true,
+        "tasks": {
+            "124": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        16,
+                        32
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 0,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "125": {
+        "name": "cyclegan[2]",
+        "arrival_time": 132507,
+        "duration": 7719,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 8795,
+        "support_throughput_aware": true,
+        "tasks": {
+            "125": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        4,
+                        15
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "126": {
+        "name": "openfoam[1]",
+        "arrival_time": 136268,
+        "duration": 24364,
+        "init_delay": 1,
+        "full_throughput": 8.4,
+        "total_iters": 204657,
+        "support_throughput_aware": true,
+        "tasks": {
+            "126": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        0,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 4,
+                "fetch_delay": 7,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 14
+            }
+        }
+    },
+    "127": {
+        "name": "cyclegan[1]",
+        "arrival_time": 136954,
+        "duration": 1016,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 1157,
+        "support_throughput_aware": true,
+        "tasks": {
+            "127": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        16
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "128": {
+        "name": "vit[3]",
+        "arrival_time": 137041,
+        "duration": 4189,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 9845,
+        "support_throughput_aware": true,
+        "tasks": {
+            "128": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        4,
+                        24
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "129": {
+        "name": "sage[7]",
+        "arrival_time": 137112,
+        "duration": 903,
+        "init_delay": 160,
+        "full_throughput": 2.433017451763153,
+        "total_iters": 2197,
+        "support_throughput_aware": true,
+        "tasks": {
+            "129": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        4,
+                        31
+                    ]
+                },
+                "shm_size": 16,
+                "image_id": 5,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "130": {
+        "name": "openfoam[1]",
+        "arrival_time": 137216,
+        "duration": 1030,
+        "init_delay": 1,
+        "full_throughput": 8.4,
+        "total_iters": 8652,
+        "support_throughput_aware": true,
+        "tasks": {
+            "130": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        0,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 4,
+                "fetch_delay": 7,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 14
+            }
+        }
+    },
+    "131": {
+        "name": "cyclegan[3]",
+        "arrival_time": 141070,
+        "duration": 1268,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 1444,
+        "support_throughput_aware": true,
+        "tasks": {
+            "131": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        46
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "132": {
+        "name": "cyclegan[3]",
+        "arrival_time": 142004,
+        "duration": 211,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 240,
+        "support_throughput_aware": true,
+        "tasks": {
+            "132": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        46
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "133": {
+        "name": "seq[0]",
+        "arrival_time": 144184,
+        "duration": 57,
+        "init_delay": 12,
+        "full_throughput": 0.008324104361236095,
+        "total_iters": 0,
+        "support_throughput_aware": true,
+        "tasks": {
+            "133": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        4,
+                        16
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 6,
+                "fetch_delay": 3,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "134": {
+        "name": "cyclegan[5]",
+        "arrival_time": 144408,
+        "duration": 13,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 14,
+        "support_throughput_aware": true,
+        "tasks": {
+            "134": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        0,
+                        13,
+                        64
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "135": {
+        "name": "cyclegan[4]",
+        "arrival_time": 144770,
+        "duration": 1071,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 1220,
+        "support_throughput_aware": true,
+        "tasks": {
+            "135": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        19,
+                        63
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "136": {
+        "name": "openfoam[3]",
+        "arrival_time": 146183,
+        "duration": 183,
+        "init_delay": 1,
+        "full_throughput": 8.4,
+        "total_iters": 1537,
+        "support_throughput_aware": true,
+        "tasks": {
+            "136": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        4,
+                        30
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 4,
+                "fetch_delay": 7,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 14
+            }
+        }
+    },
+    "137": {
+        "name": "cyclegan[3]",
+        "arrival_time": 148894,
+        "duration": 128,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 145,
+        "support_throughput_aware": true,
+        "tasks": {
+            "137": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        46
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "138": {
+        "name": "cyclegan[3]",
+        "arrival_time": 149394,
+        "duration": 87,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 99,
+        "support_throughput_aware": true,
+        "tasks": {
+            "138": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        46
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "139": {
+        "name": "cyclegan[4]",
+        "arrival_time": 149474,
+        "duration": 1181,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 1345,
+        "support_throughput_aware": true,
+        "tasks": {
+            "139": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        19,
+                        63
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "140": {
+        "name": "cyclegan[2]",
+        "arrival_time": 151869,
+        "duration": 1213,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 1382,
+        "support_throughput_aware": true,
+        "tasks": {
+            "140": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        4,
+                        15
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "141": {
+        "name": "cyclegan[3]",
+        "arrival_time": 152282,
+        "duration": 2643,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 3011,
+        "support_throughput_aware": true,
+        "tasks": {
+            "141": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        46
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "142": {
+        "name": "vit[1]",
+        "arrival_time": 153903,
+        "duration": 2825,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 6639,
+        "support_throughput_aware": true,
+        "tasks": {
+            "142": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "143": {
+        "name": "vit[1]",
+        "arrival_time": 154109,
+        "duration": 1377,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 3236,
+        "support_throughput_aware": true,
+        "tasks": {
+            "143": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "144": {
+        "name": "openfoam[3]",
+        "arrival_time": 155534,
+        "duration": 358,
+        "init_delay": 1,
+        "full_throughput": 8.4,
+        "total_iters": 3007,
+        "support_throughput_aware": true,
+        "tasks": {
+            "144": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        4,
+                        30
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 4,
+                "fetch_delay": 7,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 14
+            }
+        }
+    },
+    "145": {
+        "name": "gcn[1]",
+        "arrival_time": 157744,
+        "duration": 1107,
+        "init_delay": 28,
+        "full_throughput": 0.16014614275523595,
+        "total_iters": 177,
+        "support_throughput_aware": true,
+        "tasks": {
+            "145": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        32
+                    ]
+                },
+                "shm_size": 8,
+                "image_id": 2,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "146": {
+        "name": "cyclegan[2]",
+        "arrival_time": 159303,
+        "duration": 840,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 957,
+        "support_throughput_aware": true,
+        "tasks": {
+            "146": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        4,
+                        15
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "147": {
+        "name": "cyclegan[3]",
+        "arrival_time": 159837,
+        "duration": 3669,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 4180,
+        "support_throughput_aware": true,
+        "tasks": {
+            "147": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        46
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "148": {
+        "name": "a3c[0]",
+        "arrival_time": 161393,
+        "duration": 1318,
+        "init_delay": 10,
+        "full_throughput": 12.736207246780396,
+        "total_iters": 16786,
+        "support_throughput_aware": true,
+        "tasks": {
+            "148": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        16,
+                        32
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 0,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "149": {
+        "name": "a3c[0]",
+        "arrival_time": 161573,
+        "duration": 3623,
+        "init_delay": 10,
+        "full_throughput": 12.736207246780396,
+        "total_iters": 46143,
+        "support_throughput_aware": true,
+        "tasks": {
+            "149": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        16,
+                        32
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 0,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "150": {
+        "name": "cyclegan[4]",
+        "arrival_time": 162025,
+        "duration": 523,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 595,
+        "support_throughput_aware": true,
+        "tasks": {
+            "150": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        19,
+                        63
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "151": {
+        "name": "openfoam[3]",
+        "arrival_time": 162678,
+        "duration": 283,
+        "init_delay": 1,
+        "full_throughput": 8.4,
+        "total_iters": 2377,
+        "support_throughput_aware": true,
+        "tasks": {
+            "151": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        4,
+                        30
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 4,
+                "fetch_delay": 7,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 14
+            }
+        }
+    },
+    "152": {
+        "name": "cyclegan[3]",
+        "arrival_time": 165195,
+        "duration": 5710,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 6505,
+        "support_throughput_aware": true,
+        "tasks": {
+            "152": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        46
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "153": {
+        "name": "vit[1]",
+        "arrival_time": 165395,
+        "duration": 8364,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 19658,
+        "support_throughput_aware": true,
+        "tasks": {
+            "153": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "154": {
+        "name": "vit[1]",
+        "arrival_time": 167941,
+        "duration": 10812,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 25411,
+        "support_throughput_aware": true,
+        "tasks": {
+            "154": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "155": {
+        "name": "vit[1]",
+        "arrival_time": 169866,
+        "duration": 10817,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 25423,
+        "support_throughput_aware": true,
+        "tasks": {
+            "155": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "156": {
+        "name": "vit[1]",
+        "arrival_time": 174141,
+        "duration": 21306,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 50076,
+        "support_throughput_aware": true,
+        "tasks": {
+            "156": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "157": {
+        "name": "gcn[0]",
+        "arrival_time": 174691,
+        "duration": 277,
+        "init_delay": 28,
+        "full_throughput": 0.16014614275523595,
+        "total_iters": 44,
+        "support_throughput_aware": true,
+        "tasks": {
+            "157": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        24
+                    ]
+                },
+                "shm_size": 8,
+                "image_id": 2,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "158": {
+        "name": "openfoam[3]",
+        "arrival_time": 174966,
+        "duration": 114,
+        "init_delay": 1,
+        "full_throughput": 8.4,
+        "total_iters": 957,
+        "support_throughput_aware": true,
+        "tasks": {
+            "158": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        4,
+                        30
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 4,
+                "fetch_delay": 7,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 14
+            }
+        }
+    },
+    "159": {
+        "name": "openfoam[3]",
+        "arrival_time": 175296,
+        "duration": 339,
+        "init_delay": 1,
+        "full_throughput": 8.4,
+        "total_iters": 2847,
+        "support_throughput_aware": true,
+        "tasks": {
+            "159": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        4,
+                        30
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 4,
+                "fetch_delay": 7,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 14
+            }
+        }
+    },
+    "160": {
+        "name": "vit[1]",
+        "arrival_time": 177407,
+        "duration": 418,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 982,
+        "support_throughput_aware": true,
+        "tasks": {
+            "160": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "161": {
+        "name": "cyclegan[5]",
+        "arrival_time": 181438,
+        "duration": 213,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 242,
+        "support_throughput_aware": true,
+        "tasks": {
+            "161": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        0,
+                        13,
+                        64
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "162": {
+        "name": "gcn[1]",
+        "arrival_time": 182878,
+        "duration": 40524,
+        "init_delay": 28,
+        "full_throughput": 0.16014614275523595,
+        "total_iters": 6489,
+        "support_throughput_aware": true,
+        "tasks": {
+            "162": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        32
+                    ]
+                },
+                "shm_size": 8,
+                "image_id": 2,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "163": {
+        "name": "cyclegan[3]",
+        "arrival_time": 183669,
+        "duration": 52,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 59,
+        "support_throughput_aware": true,
+        "tasks": {
+            "163": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        46
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "164": {
+        "name": "openfoam[1]",
+        "arrival_time": 184075,
+        "duration": 9723,
+        "init_delay": 1,
+        "full_throughput": 8.4,
+        "total_iters": 81673,
+        "support_throughput_aware": true,
+        "tasks": {
+            "164": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        0,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 4,
+                "fetch_delay": 7,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 14
+            }
+        }
+    },
+    "165": {
+        "name": "cyclegan[2]",
+        "arrival_time": 186227,
+        "duration": 1257,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 1432,
+        "support_throughput_aware": true,
+        "tasks": {
+            "165": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        4,
+                        15
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "166": {
+        "name": "cyclegan[1]",
+        "arrival_time": 188696,
+        "duration": 5281,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 6017,
+        "support_throughput_aware": true,
+        "tasks": {
+            "166": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        16
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "167": {
+        "name": "cyclegan[4]",
+        "arrival_time": 188812,
+        "duration": 191,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 217,
+        "support_throughput_aware": true,
+        "tasks": {
+            "167": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        19,
+                        63
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "168": {
+        "name": "vit[1]",
+        "arrival_time": 189104,
+        "duration": 362,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 850,
+        "support_throughput_aware": true,
+        "tasks": {
+            "168": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "169": {
+        "name": "cyclegan[6]",
+        "arrival_time": 191243,
+        "duration": 247,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 281,
+        "support_throughput_aware": true,
+        "tasks": {
+            "169": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        0,
+                        13,
+                        56
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "170": {
+        "name": "gpt2[2]",
+        "arrival_time": 193506,
+        "duration": 182,
+        "init_delay": 15,
+        "full_throughput": 3.305535078048706,
+        "total_iters": 601,
+        "support_throughput_aware": true,
+        "tasks": {
+            "170": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        10,
+                        41
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 3,
+                "fetch_delay": 10,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 20
+            }
+        }
+    },
+    "171": {
+        "name": "gpt2[2]",
+        "arrival_time": 193959,
+        "duration": 304,
+        "init_delay": 15,
+        "full_throughput": 3.305535078048706,
+        "total_iters": 1004,
+        "support_throughput_aware": true,
+        "tasks": {
+            "171": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        10,
+                        41
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 3,
+                "fetch_delay": 10,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 20
+            }
+        }
+    },
+    "172": {
+        "name": "cyclegan[3]",
+        "arrival_time": 194352,
+        "duration": 46,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 52,
+        "support_throughput_aware": true,
+        "tasks": {
+            "172": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        46
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "173": {
+        "name": "gcn[0]",
+        "arrival_time": 195028,
+        "duration": 3660,
+        "init_delay": 28,
+        "full_throughput": 0.16014614275523595,
+        "total_iters": 586,
+        "support_throughput_aware": true,
+        "tasks": {
+            "173": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        24
+                    ]
+                },
+                "shm_size": 8,
+                "image_id": 2,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "174": {
+        "name": "a3c[0]",
+        "arrival_time": 195959,
+        "duration": 1381,
+        "init_delay": 10,
+        "full_throughput": 12.736207246780396,
+        "total_iters": 17588,
+        "support_throughput_aware": true,
+        "tasks": {
+            "174": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        16,
+                        32
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 0,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "175": {
+        "name": "cyclegan[6]",
+        "arrival_time": 196079,
+        "duration": 1218,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 1387,
+        "support_throughput_aware": true,
+        "tasks": {
+            "175": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        0,
+                        13,
+                        56
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "176": {
+        "name": "cyclegan[6]",
+        "arrival_time": 198255,
+        "duration": 179,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 203,
+        "support_throughput_aware": true,
+        "tasks": {
+            "176": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        0,
+                        13,
+                        56
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "177": {
+        "name": "seq[2]",
+        "arrival_time": 199174,
+        "duration": 5,
+        "init_delay": 12,
+        "full_throughput": 0.008324104361236095,
+        "total_iters": 0,
+        "support_throughput_aware": true,
+        "tasks": {
+            "177": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        4,
+                        6
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 6,
+                "fetch_delay": 3,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "178": {
+        "name": "vit[1]",
+        "arrival_time": 200963,
+        "duration": 10191,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 23952,
+        "support_throughput_aware": true,
+        "tasks": {
+            "178": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        30
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "179": {
+        "name": "cyclegan[6]",
+        "arrival_time": 201278,
+        "duration": 251,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 285,
+        "support_throughput_aware": true,
+        "tasks": {
+            "179": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        0,
+                        13,
+                        56
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "180": {
+        "name": "cyclegan[1]",
+        "arrival_time": 205311,
+        "duration": 1384,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 1576,
+        "support_throughput_aware": true,
+        "tasks": {
+            "180": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        16
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "181": {
+        "name": "a3c[0]",
+        "arrival_time": 206980,
+        "duration": 1210,
+        "init_delay": 10,
+        "full_throughput": 12.736207246780396,
+        "total_iters": 15410,
+        "support_throughput_aware": true,
+        "tasks": {
+            "181": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        16,
+                        32
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 0,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "182": {
+        "name": "cyclegan[3]",
+        "arrival_time": 207484,
+        "duration": 190,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 216,
+        "support_throughput_aware": true,
+        "tasks": {
+            "182": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        46
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "183": {
+        "name": "openfoam[4]",
+        "arrival_time": 211044,
+        "duration": 86481,
+        "init_delay": 1,
+        "full_throughput": 8.4,
+        "total_iters": 726440,
+        "support_throughput_aware": true,
+        "tasks": {
+            "183": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        0,
+                        16,
+                        64
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 4,
+                "fetch_delay": 7,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 14
+            }
+        }
+    },
+    "184": {
+        "name": "cyclegan[4]",
+        "arrival_time": 212491,
+        "duration": 176,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 200,
+        "support_throughput_aware": true,
+        "tasks": {
+            "184": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        19,
+                        63
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "185": {
+        "name": "cyclegan[6]",
+        "arrival_time": 214694,
+        "duration": 454,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 517,
+        "support_throughput_aware": true,
+        "tasks": {
+            "185": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        0,
+                        13,
+                        56
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "186": {
+        "name": "cyclegan[6]",
+        "arrival_time": 214750,
+        "duration": 502,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 571,
+        "support_throughput_aware": true,
+        "tasks": {
+            "186": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        0,
+                        13,
+                        56
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "187": {
+        "name": "cyclegan[6]",
+        "arrival_time": 214819,
+        "duration": 268,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 305,
+        "support_throughput_aware": true,
+        "tasks": {
+            "187": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        0,
+                        13,
+                        56
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "188": {
+        "name": "gcn[1]",
+        "arrival_time": 216448,
+        "duration": 3427,
+        "init_delay": 28,
+        "full_throughput": 0.16014614275523595,
+        "total_iters": 548,
+        "support_throughput_aware": true,
+        "tasks": {
+            "188": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        32
+                    ]
+                },
+                "shm_size": 8,
+                "image_id": 2,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "189": {
+        "name": "cyclegan[1]",
+        "arrival_time": 216884,
+        "duration": 1741,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 1983,
+        "support_throughput_aware": true,
+        "tasks": {
+            "189": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        16
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "190": {
+        "name": "seq[1]",
+        "arrival_time": 217757,
+        "duration": 1019,
+        "init_delay": 12,
+        "full_throughput": 0.008324104361236095,
+        "total_iters": 8,
+        "support_throughput_aware": true,
+        "tasks": {
+            "190": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        6,
+                        6
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 6,
+                "fetch_delay": 3,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "191": {
+        "name": "cyclegan[3]",
+        "arrival_time": 217961,
+        "duration": 692,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 788,
+        "support_throughput_aware": true,
+        "tasks": {
+            "191": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        46
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "192": {
+        "name": "cyclegan[3]",
+        "arrival_time": 222538,
+        "duration": 1544,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 1759,
+        "support_throughput_aware": true,
+        "tasks": {
+            "192": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        46
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "193": {
+        "name": "cyclegan[3]",
+        "arrival_time": 223377,
+        "duration": 661,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 753,
+        "support_throughput_aware": true,
+        "tasks": {
+            "193": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        46
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "194": {
+        "name": "cyclegan[3]",
+        "arrival_time": 225496,
+        "duration": 96,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 109,
+        "support_throughput_aware": true,
+        "tasks": {
+            "194": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        46
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "195": {
+        "name": "cyclegan[3]",
+        "arrival_time": 225588,
+        "duration": 681,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 775,
+        "support_throughput_aware": true,
+        "tasks": {
+            "195": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        46
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "196": {
+        "name": "vit[2]",
+        "arrival_time": 226371,
+        "duration": 75073,
+        "init_delay": 143,
+        "full_throughput": 2.3503475870404924,
+        "total_iters": 176447,
+        "support_throughput_aware": true,
+        "tasks": {
+            "196": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        1,
+                        2
+                    ]
+                },
+                "shm_size": 4,
+                "image_id": 8,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 2
+            }
+        }
+    },
+    "197": {
+        "name": "cyclegan[1]",
+        "arrival_time": 226448,
+        "duration": 1218,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 1387,
+        "support_throughput_aware": true,
+        "tasks": {
+            "197": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        16
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    },
+    "198": {
+        "name": "gcn[1]",
+        "arrival_time": 229035,
+        "duration": 846,
+        "init_delay": 28,
+        "full_throughput": 0.16014614275523595,
+        "total_iters": 135,
+        "support_throughput_aware": true,
+        "tasks": {
+            "198": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        8,
+                        32
+                    ]
+                },
+                "shm_size": 8,
+                "image_id": 2,
+                "fetch_delay": 1,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 1
+            }
+        }
+    },
+    "199": {
+        "name": "cyclegan[3]",
+        "arrival_time": 229743,
+        "duration": 696,
+        "init_delay": 2,
+        "full_throughput": 1.1394022428072417,
+        "total_iters": 793,
+        "support_throughput_aware": true,
+        "tasks": {
+            "199": {
+                "name": "node0",
+                "demand": {
+                    "any": [
+                        1,
+                        12,
+                        46
+                    ]
+                },
+                "shm_size": 1,
+                "image_id": 1,
+                "fetch_delay": 2,
+                "build_image_delay": 10,
+                "kill_delay": 1,
+                "upload_delay": 5
+            }
+        }
+    }
+}
