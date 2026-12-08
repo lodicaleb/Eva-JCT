@@ -9,8 +9,8 @@ Carleton University (Cloud and Data Center Networking):
 2. **Eva-JCT**, an extension of Eva that puts job completion time (JCT) in the
    scheduling objective, which the Eva paper leaves as future work.
 
-**Authors:** Caleb Ludinga Lodi and Oluwakolade Ejiwunmi, School of Information
-Technology, Carleton University.
+**Authors:** Caleb Ludinga Lodi and Oluwakolade Ejiwunmi, 
+School of Information Technology, Carleton University.
 
 ---
 
