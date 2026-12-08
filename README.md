@@ -224,7 +224,6 @@ Eva-JCT/
 ├── requirements.txt          Python dependencies
 ├── .gitignore
 ├── docs/                     figures used in this README
-├── paper/                  LaTeX sources and PDFs of our paper and technical report
 └── src/                      all code; run every command from here
     ├── eva_simulate.py
     ├── submission_manager.py

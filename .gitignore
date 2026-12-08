@@ -21,3 +21,6 @@ src/pai_trace/traces/seeds/
 
 # Helper script used once to publish this repository
 prepare_github.ps1
+
+# Paper sources are kept on Overleaf
+paper/
